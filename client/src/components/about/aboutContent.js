@@ -3,48 +3,46 @@
  * Centralized, maintainable structure for founders, vision, mission, promise, values, and approach
  */
 
+// TODO: per-founder LinkedIn URLs — all four share Sunita's profile until the real ones arrive.
+const LINKEDIN_PLACEHOLDER = 'https://www.linkedin.com/in/sunita-attri-525624210';
+
 export const FOUNDERS_DATA = [
   {
     id: '01',
-    number: 'Founder & Managing Director',
     name: 'Sunita Attri',
     designation: 'Founder & Managing Director',
-    roles: ['Entrepreneur', 'Motivational Speaker', 'Trainer', 'Career Counsellor'],
     rolesString: 'Entrepreneur | Motivational Speaker | Trainer | Career Counsellor',
-    bioParagraphs: [
-      'Sunita Attri is a visionary entrepreneur, business leader and the Managing Director of Sushita Ventures Pvt. Ltd., originally belonging to Gurdaspur, Punjab. Her professional journey reflects courage, determination and an unwavering commitment to growth and excellence.',
-      'She began her career in the private sector and subsequently served as a Government Lecturer. Alongside her professional responsibilities, she developed her entrepreneurial vision and started her own consultancy business. In 2010, she made the bold decision to leave her government position and dedicate herself completely to entrepreneurship.',
-      'Her initial journey focused on consultancy, motivational speaking, professional training and financial counselling, helping individuals understand financial opportunities and make informed decisions for a stronger future.',
-      'Her entrepreneurial journey later expanded into real estate, beginning with freelance consultancy and progressing to establishing SS Landcraft. With a larger vision, she subsequently founded Sushita Ventures Pvt. Ltd.',
-      'Today, she is leading the company towards becoming a globally recognised multi-service corporate group with business verticals in real estate consultancy, investment solutions, construction and comprehensive professional services.',
-      'Her ambition is to create a strong franchise network, expand internationally and build a legacy of trust, opportunities and sustainable business growth.'
-    ],
-    bio1: 'Sunita Attri is a visionary entrepreneur, business leader and the Managing Director of Sushita Ventures Pvt. Ltd., originally belonging to Gurdaspur, Punjab. Her professional journey reflects courage, determination and an unwavering commitment to growth and excellence.',
-    bio2: 'Today, she is leading the company towards becoming a globally recognised multi-service corporate group with business verticals in real estate consultancy, investment solutions, construction and comprehensive professional services.',
+    bio: 'Sunita Attri is a visionary entrepreneur and the Managing Director of Sushita Ventures Pvt. Ltd., originally from Gurdaspur, Punjab. A former Government Lecturer, she left her government position in 2010 to pursue entrepreneurship and today leads the company towards becoming a globally recognised multi-service corporate group.',
+    linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/sunita-attri.jpg',
     imageAlt: 'Sunita Attri - Founder & Managing Director, Sushita Ventures'
   },
   {
     id: '02',
-    number: 'Director & Co-Founder',
     name: 'Er. Sushil Attri',
     designation: 'Director & Co-Founder',
-    roles: ['Engineer', 'Entrepreneur', 'Motivational Speaker', 'Business Strategist'],
     rolesString: 'Engineer | Entrepreneur | Motivational Speaker | Business Strategist',
-    bioParagraphs: [
-      'Er. Sushil Attri is a Director of Sushita Ventures Pvt. Ltd., contributing to the company’s leadership and its long-term vision of building a strong, professionally managed and globally recognised corporate organisation.',
-      'As part of the leadership team, he shares the ambition of developing Sushita Ventures into a diversified multi-service corporate group with a strong presence across the real estate, investment, construction and professional services sectors.',
-      'The company’s vision is to create meaningful opportunities for investors, property owners, business associates and customers by providing professional guidance, reliable consultancy and comprehensive property-related solutions.',
-      'With an emphasis on strategic growth, organisational development and long-term business expansion, he is associated with the company’s ambition to establish a strong franchise-based business model and expand its presence across India and international markets.',
-      'Sushita Ventures aims to develop its own construction and infrastructure projects, establish a wide network of offices and build a corporate ecosystem that brings multiple services under one trusted brand.',
-      'Together with the leadership team, he shares a commitment to building an organisation founded on trust, professionalism, transparency and long-term value creation.',
-      'His association with Sushita Ventures reflects a shared vision of creating a lasting corporate legacy and establishing a brand that stands for excellence, credibility and growth.'
-    ],
-    bio1: 'Er. Sushil Attri is a Director of Sushita Ventures Pvt. Ltd., contributing to the company’s leadership and its long-term vision of building a strong, professionally managed and globally recognised corporate organisation.',
-    bio2: 'His association with Sushita Ventures reflects a shared vision of creating a lasting corporate legacy and establishing a brand that stands for excellence, credibility and growth.',
-
+    bio: 'Er. Sushil Attri is a Director of Sushita Ventures Pvt. Ltd., contributing to the company’s leadership and its vision of building a diversified multi-service corporate group across real estate, investment, construction and professional services, with a presence across India and international markets.',
+    linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/sushil-attri.jpg',
     imageAlt: 'Er. Sushil Attri - Director & Co-Founder, Sushita Ventures'
+  },
+  {
+    id: '03',
+    name: 'CO-Surjit Atri, PMG',
+    designation: 'Director of Business Development',
+    linkedin: LINKEDIN_PLACEHOLDER,
+    image: '/images/founders/surjit-atri.jpg',
+    imageAlt: 'CO-Surjit Atri, PMG - Director of Business Development, Sushita Ventures'
+  },
+  {
+    id: '04',
+    name: 'Advocate Surinder Mour',
+    designation: 'Director Legal',
+    bio: 'Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Pvt. Ltd.',
+    linkedin: LINKEDIN_PLACEHOLDER,
+    image: '/images/founders/surinder-mour.jpg',
+    imageAlt: 'Advocate Surinder Mour - Director Legal, Sushita Ventures'
   }
 ];
 
@@ -119,9 +117,3 @@ export const EXPERTISE_TILES = [
   { title: 'Sick Property', slug: 'sick-property' }
 ];
 
-// Founders 03 & 04: placeholders until final content is ready. Same shape as FOUNDERS_DATA.
-const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
-export const FOUNDER_PLACEHOLDERS = [
-  { id: '03', name: 'Founder Name', designation: 'Founder Title', rolesString: 'Lorem | Ipsum | Dolor', bioParagraphs: [LOREM, LOREM], image: '/images/founders/founder-placeholder.svg', imageAlt: 'Founder portrait placeholder' },
-  { id: '04', name: 'Founder Name', designation: 'Founder Title', rolesString: 'Lorem | Ipsum | Dolor', bioParagraphs: [LOREM, LOREM], image: '/images/founders/founder-placeholder.svg', imageAlt: 'Founder portrait placeholder' }
-];

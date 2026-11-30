@@ -189,6 +189,21 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
     };
   }
 
+  if (path === '/privacy-policy' || path === '/terms-and-conditions') {
+    const isPrivacy = path === '/privacy-policy';
+    const name = isPrivacy ? 'Privacy Policy' : 'Terms & Conditions';
+    return {
+      path,
+      title: `${name} | Sushita Ventures`,
+      description: isPrivacy
+        ? 'How Sushita Ventures handles personal information submitted through the website Contact Us form and WhatsApp chat option.'
+        : 'Terms & Conditions governing access to and use of the Sushita Ventures website, www.sushitaventures.com.',
+      h1: name,
+      summary: [],
+      jsonLd: graph(page({ name }), breadcrumbLd(siteUrl, [['Home', '/'], [name, path]]))
+    };
+  }
+
   const m = path.match(/^\/services\/([a-z0-9-]+)$/);
   const service = m && SERVICE_DETAILS_MAP[m[1]];
   if (service && service.slug === m[1]) {
@@ -225,4 +240,4 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
   return null;
 };
 
-export const PUBLIC_ROUTES = ['/', '/about', '/contact', ...SERVICES.map((s) => `/services/${s.slug}`)];
+export const PUBLIC_ROUTES = ['/', '/about', '/contact', '/privacy-policy', '/terms-and-conditions', ...SERVICES.map((s) => `/services/${s.slug}`)];

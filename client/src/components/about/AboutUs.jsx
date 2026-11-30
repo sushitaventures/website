@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from '../common/SplitText.jsx';
 import {
   FOUNDERS_DATA,
-  FOUNDER_PLACEHOLDERS,
   VISION_DATA,
   PROMISE_DATA,
   CORE_VALUES,
@@ -19,7 +18,6 @@ import './AboutUs.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FOUNDERS = [...FOUNDERS_DATA, ...FOUNDER_PLACEHOLDERS];
 
 // Thin gold rule that draws in from the left
 const lineDraw = {
@@ -133,8 +131,7 @@ export const AboutUs = () => {
             </Reveal>
           </header>
           <div className="ab-founders m-swipe">
-            {FOUNDERS.map((f) => {
-              const [first, ...rest] = f.bioParagraphs;
+            {FOUNDERS_DATA.map((f) => {
               return (
                 <Reveal as="article" key={f.id} className="ab-founder" variants={staggerContainer(0.1, 0)}>
                   <motion.div className="ab-founder-photo" variants={imageReveal}>
@@ -143,14 +140,12 @@ export const AboutUs = () => {
                   <div>
                     <motion.h3 className="ab-founder-name" variants={staggerItem}>{f.name}</motion.h3>
                     <motion.p className="ab-founder-title" variants={staggerItem}>{f.designation}</motion.p>
-                    <motion.p className="ab-founder-roles" variants={staggerItem}>{f.rolesString}</motion.p>
-                    <motion.p className="ab-founder-bio" variants={staggerItem}>{first}</motion.p>
-                    {rest.length > 0 && (
-                      <motion.details className="ab-more" variants={staggerItem}>
-                        <summary>Read full profile</summary>
-                        {rest.map((p, i) => <p key={i} className="ab-founder-bio">{p}</p>)}
-                      </motion.details>
-                    )}
+                    {f.rolesString && <motion.p className="ab-founder-roles" variants={staggerItem}>{f.rolesString}</motion.p>}
+                    {f.bio && <motion.p className="ab-founder-bio" variants={staggerItem}>{f.bio}</motion.p>}
+                    <motion.a className="ab-founder-linkedin" variants={staggerItem} href={f.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on LinkedIn`}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                      LinkedIn
+                    </motion.a>
                   </div>
                 </Reveal>
               );

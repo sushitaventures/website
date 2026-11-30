@@ -203,31 +203,19 @@
   margin: 0 0 1.25rem;
 }
 
-.ab-more summary {
-  cursor: pointer;
-  list-style: none;
+.ab-founder-linkedin {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-family-sans);
+  min-height: 44px;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--ab-gold);
-  margin-bottom: 1rem;
+  text-decoration: none;
   transition: color 0.3s ease;
 }
-
-.ab-more summary::-webkit-details-marker { display: none; }
-.ab-more summary::after { content: '+'; transition: transform 0.3s ease; }
-.ab-more[open] summary::after { transform: rotate(45deg); }
-.ab-more summary:hover { color: #fff; }
-.ab-more[open] .ab-founder-bio { animation: ab-fade 0.5s ease both; }
-
-@keyframes ab-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 0.82; transform: none; }
-}
+.ab-founder-linkedin:hover, .ab-founder-linkedin:focus-visible { color: #fff; }
 
 /* 5. Values */
 .ab-values {

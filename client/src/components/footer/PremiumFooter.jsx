@@ -279,9 +279,9 @@ export const PremiumFooter = () => {
             reserved.
           </p>
           <p className="ft-legal">
-            <span>Privacy Policy</span>
+            <Link to="/privacy-policy">Privacy Policy</Link>
             <span aria-hidden="true">·</span>
-            <span>Terms &amp; Conditions</span>
+            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
           </p>
           <p className="ft-credit">
             Designed &amp; maintained by{' '}

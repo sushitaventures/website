@@ -1,0 +1,23 @@
+.dholera-root {
+  position: relative;
+  z-index: 7;
+  background: var(--brand-deep, #111412);
+  color: var(--brand-offwhite, #F6F4EF);
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  overflow: hidden;
+}
+.dholera-root .perspective-p + .perspective-p { margin-top: 1rem; }
+.dholera-tagline {
+  margin: 1.5rem 0 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-accent-light, #BFA67E);
+}
+/* Banner has text baked in — show it whole, never crop */
+.dholera-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm, 6px);
+  box-shadow: var(--shadow-elevated);
+}

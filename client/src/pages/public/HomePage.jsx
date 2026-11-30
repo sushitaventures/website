@@ -5,6 +5,7 @@ import { HeroSlider } from '../../components/hero/HeroSlider.jsx';
 import { BrandIntroduction } from '../../components/home/BrandIntroduction.jsx';
 import { ServicesScrollGrid } from '../../components/services/ServicesScrollGrid.jsx';
 import { BusinessPerspective } from '../../components/home/BusinessPerspective.jsx';
+import { DholeraPresence } from '../../components/home/DholeraPresence.jsx';
 import { WhySushita } from '../../components/home/WhySushita.jsx';
 import { ContactCTA } from '../../components/home/ContactCTA.jsx';
 import { PremiumFooter } from '../../components/footer/PremiumFooter.jsx';
@@ -54,6 +55,9 @@ export const HomePage = () => {
 
         {/* Section 4: Our Business Perspective */}
         <BusinessPerspective />
+
+        {/* Dholera Smart City presence */}
+        <DholeraPresence />
 
         {/* Section 5: Why Sushita Ventures */}
         <WhySushita />

@@ -177,6 +177,8 @@
 .ft-credit a:hover { color: #fff; }
 
 .ft-legal { display: flex; gap: 0.6rem; }
+.ft-legal a { color: inherit; text-decoration: none; transition: color 0.25s ease; }
+.ft-legal a:hover, .ft-legal a:focus-visible { color: #A68C65; }
 
 .ft-top-btn {
   display: inline-flex;

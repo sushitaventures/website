@@ -1,16 +1,18 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext.jsx';
 import { BusinessProvider } from '../context/BusinessContext.jsx';
 import { ProtectedRoute } from '../components/admin/ProtectedRoute.jsx';
 import { SmoothScrollProvider } from '../components/common/SmoothScrollProvider.jsx';
 import { HomePage } from '../pages/public/HomePage.jsx';
+import { WhatsAppButton } from '../components/common/WhatsAppButton.jsx';
 
 // Route-level code splitting: the home page ships in the main bundle; every other page
 // (and the whole admin panel) is its own chunk, downloaded only when visited.
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
 const AboutPage = named(() => import('../pages/public/AboutPage.jsx'), 'AboutPage');
 const ContactPage = named(() => import('../pages/public/ContactPage.jsx'), 'ContactPage');
+const LegalPage = named(() => import('../pages/public/LegalPage.jsx'), 'LegalPage');
 const ServiceDetailPage = named(() => import('../pages/public/ServiceDetailPage.jsx'), 'ServiceDetailPage');
 const DevStatusPage = named(() => import('../pages/DevStatusPage.jsx'), 'DevStatusPage');
 const AdminLayout = named(() => import('../components/admin/AdminLayout.jsx'), 'AdminLayout');
@@ -21,6 +23,9 @@ const AdminVideoPage = named(() => import('../pages/admin/AdminVideoPage.jsx'), 
 const AdminEnquiriesPage = named(() => import('../pages/admin/AdminEnquiriesPage.jsx'), 'AdminEnquiriesPage');
 
 // Shown for the instant a page chunk loads — matches the dark page background, so no flash
+// WhatsApp enquiry button on every public page (not the admin console)
+const PublicWhatsApp = () => (useLocation().pathname.startsWith('/admin') ? null : <WhatsAppButton />);
+
 const PageFallback = () => <div style={{ minHeight: '100vh', background: '#111412' }} aria-busy="true" />;
 
 /**
@@ -97,6 +102,9 @@ export const AppRoutes = () => {
 
           {/* Public Contact Us Page */}
           <Route path="/contact" element={<ContactPage />} />
+          {/* Legal pages (text verbatim from the approved PDFs) */}
+          <Route path="/privacy-policy" element={<LegalPage path="/privacy-policy" />} />
+          <Route path="/terms-and-conditions" element={<LegalPage path="/terms-and-conditions" />} />
           {/* Public Services Detail Pages */}
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
 
@@ -125,6 +133,7 @@ export const AppRoutes = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
             </Suspense>
+            <PublicWhatsApp />
       </AuthProvider>
     </BusinessProvider>
   </SmoothScrollProvider>

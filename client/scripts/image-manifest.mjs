@@ -149,5 +149,6 @@ export const KEPT = [
   ['branding/logo.png', 'Brand logo — not a photograph'],
   ['founders/sunita-attri.jpg', 'Real person — use a real photograph, never a generated likeness'],
   ['founders/sushil-attri.jpg', 'Real person — use a real photograph, never a generated likeness'],
-  ['founders/founder-placeholder.svg', 'Placeholder illustration']
+  ['founders/surjit-atri.jpg', 'Real person — use a real photograph, never a generated likeness'],
+  ['founders/surinder-mour.jpg', 'Real person — use a real photograph, never a generated likeness']
 ];
