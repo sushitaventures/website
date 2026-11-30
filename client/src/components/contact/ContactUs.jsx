@@ -426,9 +426,9 @@ export const ContactUs = () => {
                 Contact Number:
               </span>
               <br />
-              <span className="info-item-link">
-                +91 [Contact Number Configured by Admin]
-              </span>
+              <a href="tel:+919988529555" className="info-item-link">
+                +91 99885 29555
+              </a>
             </p>
           </motion.div>
 

@@ -12,7 +12,7 @@ export const SITE = {
   defaultUrl: 'https://sushitaventures.com',
   email: 'contact@sushitaventures.com',
   // Fill these in: they feed the Organization JSON-LD (telephone, sameAs)
-  telephone: '', // e.g. '+91-98xxxxxxxx'
+  telephone: '+91-9988529555',
   sameAs: [], // full profile URLs: LinkedIn company page, Instagram, Facebook, Google Business…
   logo: '/images/branding/logo.png',
   ogImage: '/images/home/hero-hotel-resorts.jpg',

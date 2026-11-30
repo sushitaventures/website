@@ -245,7 +245,7 @@ export const PremiumFooter = () => {
             <ul className="ft-list ft-contact">
               <li>
                 <span className="ft-label">Call now</span>
-                <span>+91 [Configured by Admin]</span>
+                <a href="tel:+919988529555" className="ft-link">+91 99885 29555</a>
               </li>
               <li>
                 <span className="ft-label">Email</span>
