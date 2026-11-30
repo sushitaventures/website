@@ -8,6 +8,10 @@
     "client",
     "server"
   ],
+  "overrides": {
+    "mongodb": "7.9.1",
+    "minimatch": "11.0.1"
+  },
   "scripts": {
     "dev": "concurrently -n \"server,client\" -c \"blue,cyan\" \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
     "dev:server": "npm run dev --workspace=server",
