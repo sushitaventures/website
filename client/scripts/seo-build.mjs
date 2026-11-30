@@ -30,6 +30,18 @@ const A = SITE.address;
 const ADDRESS = `${A.streetAddress}, ${A.addressLocality}, ${A.addressRegion} ${A.postalCode}`;
 
 const rawTemplate = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const routeSet = new Set(PUBLIC_ROUTES);
+if (routeSet.size !== PUBLIC_ROUTES.length) {
+  throw new Error('PUBLIC_ROUTES contains duplicate paths');
+}
+for (const route of PUBLIC_ROUTES) {
+  if (!getRouteSeo(route, SITE_URL)) {
+    throw new Error(`PUBLIC_ROUTES contains a path without SEO metadata: ${route}`);
+  }
+}
+if (!routeSet.has('/')) {
+  throw new Error('PUBLIC_ROUTES must include the homepage');
+}
 
 // Preload the self-hosted Latin Manrope file so headings paint in the final font
 // (a late font swap re-renders the hero heading and pushes LCP back).
@@ -51,7 +63,7 @@ const headFor = (seo) => {
   return [
     `<title>${esc(seo.title)}</title>`,
     `<meta name="description" content="${esc(seo.description)}" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
     `<link rel="alternate" type="text/markdown" href="${seo.path === '/' ? '/index.md' : `${seo.path}.md`}" />`,
     `<meta property="og:title" content="${esc(seo.title)}" />`,

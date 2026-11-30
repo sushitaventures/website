@@ -38,7 +38,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Which real estate services does Sushita Ventures offer?',
-    a: `Sushita Ventures offers six services: ${SERVICES.map((s) => s.title).join(', ')}.`
+    a: `Sushita Ventures offers ${SERVICES.length} services: ${SERVICES.map((s) => s.title).join(', ')}.`
   },
   {
     q: 'Where is Sushita Ventures located?',

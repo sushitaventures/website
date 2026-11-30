@@ -39,7 +39,13 @@ export const useSeo = (path, opts = {}) => {
 
     document.title = title;
     setMeta('name', 'description', description);
-    setMeta('name', 'robots', noindex || !seo ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
+    setMeta(
+      'name',
+      'robots',
+      noindex || !seo
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
 
     upsert('link[rel="canonical"]', () => {
       const l = document.createElement('link');

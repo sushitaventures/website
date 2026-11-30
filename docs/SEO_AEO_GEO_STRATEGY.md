@@ -135,18 +135,11 @@ GEO optimizes for citations and inclusion in AI synthesis engines (ChatGPT, Perp
 
 ## 6. Technical Crawl Infrastructure
 
-1. **XML Sitemap (`/sitemap.xml`)**:
-   - Dynamically generated or statically served at the root.
-   - Includes all canonical public routes: `/`, `/about`, `/contact`, `/services`, and the 7 service subpages.
-   - Excludes `/admin/*`, `/api/*`, and private staging assets.
-2. **Robots Directives (`/robots.txt`)**:
-   ```txt
-   User-agent: *
-   Allow: /
-   Disallow: /admin/
-   Disallow: /api/
-   
-   Sitemap: https://luxuryrealestate.example.com/sitemap.xml
-   ```
-3. **Canonical URLs**:
+1. **Build-generated crawl and agent files**:
+   - `npm run build` runs `client/scripts/seo-build.mjs` after Vite and writes production files to `client/dist/`.
+   - `/sitemap.xml` is generated from `PUBLIC_ROUTES` in `client/src/seo/seoData.js`; service routes are derived from service data. The current public routes are `/`, `/about`, `/contact`, `/privacy-policy`, `/terms-and-conditions`, and the eight `/services/:slug` pages. There is no standalone `/services` page.
+   - `/robots.txt` is generated with the configured canonical site URL, public crawler access, admin/status exclusions, and the sitemap location.
+   - `/llms.txt` and one Markdown representation per public route are generated from the same SEO and service content data.
+   - The build fails if a listed public route has no SEO metadata or if the route list contains duplicates.
+2. **Canonical URLs**:
    - Every page must declare a strictly formatted `<link rel="canonical" href="https://luxuryrealestate.example.com/path" />` to prevent parameter duplication or trailing slash fragmentation.

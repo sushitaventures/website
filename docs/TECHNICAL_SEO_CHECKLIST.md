@@ -2,7 +2,7 @@
 
 ## 1. Page-Level Pre-Flight Metadata Checklist
 
-Every public route (`/`, `/about`, `/contact`, `/services`, `/services/:slug`) must fulfill this verification checklist before release:
+Every public route (`/`, `/about`, `/contact`, `/privacy-policy`, `/terms-and-conditions`, and `/services/:slug`) must fulfill this verification checklist before release. The production build generates the sitemap, robots.txt, llms.txt, route metadata, and Markdown page versions from `client/src/seo/seoData.js` and the service data:
 
 - [ ] **Document Title**:
   - Format: `[Page Subject / Service Name] | [Brand Name] - Luxury Real Estate Advisory`
