@@ -2,11 +2,11 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import { env } from './config/env.js';
 import { requestLogger } from './middlewares/request.middleware.js';
 import { notFoundHandler } from './middlewares/not-found.middleware.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 import apiRoutes from './routes/api.routes.js';
+import { allowedOrigins } from './config/cors-origins.js';
 
 const app = express();
 
@@ -21,10 +21,6 @@ const corsOptions = {
 
     // CLIENT_ORIGIN may list several origins, comma-separated (e.g. https://domain.com,https://www.domain.com).
     // Local Vite origins are only allowed outside production.
-    const allowedOrigins = [
-      ...env.CLIENT_ORIGIN.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean),
-      ...(env.isProduction ? [] : ['http://localhost:5173', 'http://127.0.0.1:5173'])
-    ];
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }

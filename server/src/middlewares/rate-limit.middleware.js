@@ -20,13 +20,23 @@ export const loginRateLimiter = rateLimit({
 export const enquiryRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 3,
-  keyGenerator: (req) => String(req.body?.email || '').trim().toLowerCase() || 'no-email',
+  skip: (req) =>
+    req.baseUrl?.endsWith('/mcp') &&
+    !Array.isArray(req.body) && // JSON-RPC batches are never skipped, so they can't sneak enquiries past the limit
+    !(req.body?.method === 'tools/call' && req.body?.params?.name === 'submit_property_enquiry'),
+  keyGenerator: (req) =>
+    String(req.body?.params?.arguments?.email || req.body?.email || '').trim().toLowerCase() || 'no-email',
   standardHeaders: true,
   legacyHeaders: false,
-  handler: (req, res) =>
-    sendError(res, {
-      statusCode: 429,
-      code: 'TOO_MANY_REQUESTS',
-      message: 'Too many enquiries for this email address. Please try again later or email contact@sushitaventures.com.'
-    })
+  handler: (req, res) => {
+    const message = 'Too many enquiries for this email address. Please try again later or email contact@sushitaventures.com.';
+    if (req.baseUrl?.endsWith('/mcp')) {
+      return res.status(429).json({
+        jsonrpc: '2.0',
+        id: req.body?.id ?? null,
+        error: { code: -32029, message }
+      });
+    }
+    return sendError(res, { statusCode: 429, code: 'TOO_MANY_REQUESTS', message });
+  }
 });

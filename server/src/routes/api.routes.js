@@ -7,6 +7,7 @@ import adminVideoRoutes from './admin/video.routes.js';
 import adminEnquiryRoutes from './admin/enquiries.routes.js';
 import publicHomepageRoutes from './public/homepage.routes.js';
 import publicEnquiryRoutes from './public/enquiry.routes.js';
+import mcpRoutes from './mcp.routes.js';
 
 const router = Router();
 
@@ -25,5 +26,6 @@ router.use('/admin/enquiries', adminEnquiryRoutes);
 // Public APIs (Unauthenticated)
 router.use('/public/homepage', publicHomepageRoutes);
 router.use('/public/enquiries', publicEnquiryRoutes);
+router.use('/mcp', mcpRoutes);
 
 export default router;

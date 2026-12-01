@@ -310,3 +310,12 @@ All API responses strictly adhere to a standardized JSON schema:
   }
   ```
   *(Returns `"video": null` if unconfigured or marked inactive).*
+
+## 7. MCP Discovery and Tools
+
+- **Server Card:** `GET /.well-known/mcp/server-card.json` (generated during the client build). It advertises the same-origin Streamable HTTP endpoint and supported MCP protocol version.
+- **Endpoint:** `POST /api/v1/mcp` using MCP Streamable HTTP with JSON responses. GET and other methods return `405` because this server does not publish server-initiated events.
+- **Runtime tools:** `get_business_info` and `list_services` return public company/service information. Tool descriptions and schemas are returned by the standard `tools/list` operation.
+- **Enquiry submission:** `submit_property_enquiry` validates through the existing public-enquiry controller and shares its three-per-email-per-hour limit. The tool requires `userAuthorized: true`; call it only after the user explicitly approves sending their contact details to Sushita Ventures.
+
+The Server Card format is an experimental extension currently tracked as SEP-2127 (previously SEP-1649). It describes server identity and connectivity; MCP tools are discovered at runtime rather than listed in the card.

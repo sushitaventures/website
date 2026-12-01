@@ -86,6 +86,8 @@ const navLinks = () =>
     ['/', 'Home'],
     ['/about', 'About Sushita Ventures'],
     ['/contact', 'Contact'],
+    ['/privacy-policy', 'Privacy Policy'],
+    ['/terms-and-conditions', 'Terms & Conditions'],
     ...SERVICES.map((s) => [`/services/${s.slug}`, s.title])
   ]
     .map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`)
@@ -175,6 +177,32 @@ ${PUBLIC_ROUTES.map(
 ).join('\n')}
 </urlset>
 `
+);
+
+// MCP Server Card (experimental SEP-2127; previously tracked as SEP-1649)
+const mcpCardPath = path.join(dist, '.well-known', 'mcp', 'server-card.json');
+fs.mkdirSync(path.dirname(mcpCardPath), { recursive: true });
+fs.writeFileSync(
+  mcpCardPath,
+  `${JSON.stringify(
+    {
+      $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+      name: 'com.sushitaventures/real-estate',
+      title: 'Sushita Ventures MCP Server',
+      description: 'Business information, real-estate services, and user-authorized property enquiries.',
+      version: '1.0.0',
+      websiteUrl: SITE_URL,
+      remotes: [
+        {
+          type: 'streamable-http',
+          url: abs('/api/v1/mcp'),
+          supportedProtocolVersions: ['2025-11-25']
+        }
+      ]
+    },
+    null,
+    2
+  )}\n`
 );
 
 // robots.txt — open to search engines and AI answer engines; keep admin/dev out

@@ -243,6 +243,8 @@ export const ContactUs = () => {
               onSubmit={handleSubmit}
               noValidate
               className="enquiry-form-grid"
+              toolname="submit_property_enquiry"
+              tooldescription="Submit a property enquiry to Sushita Ventures when the user asks to contact the team. Full name, phone number, email, city or location, and property category are required; requirement details are optional."
             >
               {/* Full Name */}
               <div className="form-field-group">
@@ -253,6 +255,7 @@ export const ContactUs = () => {
                   type="text"
                   id="fullName"
                   name="fullName"
+                  required
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="e.g. Amandeep Singh"
@@ -276,6 +279,7 @@ export const ContactUs = () => {
                     maxLength={15}
                     id="phoneNumber"
                     name="phoneNumber"
+                    required
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     placeholder="9876543210"
@@ -297,6 +301,7 @@ export const ContactUs = () => {
                     type="email"
                     id="email"
                     name="email"
+                    required
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Amandeep@domain.com"
@@ -319,6 +324,7 @@ export const ContactUs = () => {
                     type="text"
                     id="city"
                     name="city"
+                    required
                     value={formData.city}
                     onChange={handleChange}
                     placeholder="e.g. Zirakpur / Chandigarh"
@@ -337,6 +343,7 @@ export const ContactUs = () => {
                   <select
                     id="lookingFor"
                     name="lookingFor"
+                    required
                     value={formData.lookingFor}
                     onChange={handleChange}
                     className={`form-select ${errors.lookingFor ? "has-error" : ""}`}

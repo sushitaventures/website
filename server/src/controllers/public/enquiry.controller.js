@@ -124,13 +124,7 @@ export const submitEnquiry = async (req, res) => {
         message: 'We could not submit your enquiry right now. Please try again shortly or email contact@sushitaventures.com.'
       });
     } else {
-      console.log('[DevEnquiryNotice] Database not connected in development; enquiry received and validated in memory:', {
-        fullName,
-        phoneNumber,
-        email,
-        city,
-        lookingFor
-      });
+      console.log('[DevEnquiryNotice] Database not connected in development; enquiry validated but not persisted.');
     }
 
     // Email the team in the background so the visitor isn't kept waiting on SMTP.

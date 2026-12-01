@@ -11,9 +11,11 @@
     "build": "esbuild src/server.js --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" --external:kerberos --external:@mongodb-js/zstd --external:snappy --external:socks --external:aws4 --external:mongodb-client-encryption --external:gcp-metadata --external:@aws-sdk/credential-providers",
     "admin:create": "node src/scripts/createAdmin.js",
     "admin:reset": "node src/scripts/createAdmin.js --reset",
-    "test:section04": "node src/tests/section04.test.js"
+    "test:section04": "node src/tests/section04.test.js",
+    "test:mcp": "node src/tests/mcp.test.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
@@ -24,7 +26,8 @@
     "helmet": "^8.0.0",
     "mongoose": "^9.13.1",
     "morgan": "^1.10.0",
-    "nodemailer": "^10.6.1"
+    "nodemailer": "^10.6.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "mongodb-memory-server": "^11.4.0",
