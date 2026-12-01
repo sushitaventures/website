@@ -15,7 +15,25 @@ class ApiClientError extends Error {
   }
 }
 
+// The API host sleeps when idle; while it cold-starts the proxy answers with an HTML
+// placeholder (2xx, not JSON) or 502/503/504, and our own 503s mean the DB isn't connected
+// yet. None of these ran the request, so retrying is safe — even for POSTs.
+const RETRY_DELAYS_MS = [1500, 3000, 5000, 8000];
+const RETRYABLE_STATUS = new Set([502, 503, 504]);
+const isRetryable = (error) => error.code === 'UNEXPECTED_RESPONSE' || RETRYABLE_STATUS.has(error.statusCode);
+
 export const request = async (endpoint, options = {}) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await requestOnce(endpoint, options);
+    } catch (error) {
+      if (attempt >= RETRY_DELAYS_MS.length || !isRetryable(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+    }
+  }
+};
+
+const requestOnce = async (endpoint, options = {}) => {
   const url = `${BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
   const headers = {

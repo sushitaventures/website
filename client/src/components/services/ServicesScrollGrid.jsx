@@ -93,8 +93,9 @@ export const ServicesScrollGrid = () => {
               { opacity: 0, scale: 0.85, stagger: 0.08, ease: "power2.out" },
               0.35,
             )
-            .from(".ssg-header > *", { opacity: 0, y: 20, stagger: 0.08 }, 0.55)
-            .from(".ssg-title", { opacity: 0, y: 16, stagger: 0.05 }, 0.7);
+            // Text follows the images quickly: short, tight reveals right as the cards settle
+            .from(".ssg-header > *", { opacity: 0, y: 20, duration: 0.2, stagger: 0.04 }, 0.45)
+            .from(".ssg-title", { opacity: 0, y: 16, duration: 0.2, stagger: 0.03 }, 0.5);
         },
       );
       return () => mm.revert();

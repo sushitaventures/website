@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Navbar } from '../../components/navigation/Navbar.jsx';
 import { PremiumFooter } from '../../components/footer/PremiumFooter.jsx';
 import { useSeo } from '../../seo/useSeo.js';
@@ -21,7 +21,6 @@ const Block = ({ b }) => {
 
 export const LegalPage = ({ path }) => {
   useSeo(path);
-  useEffect(() => window.scrollTo(0, 0), [path]);
   const { title, meta, blocks } = DOCS[path];
 
   return (

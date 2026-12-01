@@ -31,7 +31,7 @@ export const FOUNDERS_DATA = [
     id: '03',
     name: 'CO-Surjit Attri, PMG',
     designation: 'Director of Business Development',
-    bio: 'Surjit Kumar, PMG, is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.',
+    bio: 'Surjit Attri (Sr Commandant/SSP, MHA Govt of India), is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.',
     linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/surjit-atri.jpg',
     imageAlt: 'CO-Surjit Attri, PMG - Director of Business Development, Sushita Ventures'

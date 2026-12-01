@@ -21,3 +21,7 @@
   border-radius: var(--radius-sm, 6px);
   box-shadow: var(--shadow-elevated);
 }
+/* Phones/tablets: single column — banner first, text below */
+@media (max-width: 900px) {
+  .dholera-banner { order: -1; }
+}
