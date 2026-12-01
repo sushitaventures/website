@@ -29,15 +29,16 @@ export const FOUNDERS_DATA = [
   },
   {
     id: '03',
-    name: 'CO-Surjit Atri, PMG',
+    name: 'CO-Surjit Attri, PMG',
     designation: 'Director of Business Development',
+    bio: 'Surjit Kumar, PMG, is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.',
     linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/surjit-atri.jpg',
-    imageAlt: 'CO-Surjit Atri, PMG - Director of Business Development, Sushita Ventures'
+    imageAlt: 'CO-Surjit Attri, PMG - Director of Business Development, Sushita Ventures'
   },
   {
     id: '04',
-    name: 'Advocate Surinder Mour',
+    name: 'Adv. Surinder Mour',
     designation: 'Director Legal',
     bio: 'Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Pvt. Ltd.',
     linkedin: LINKEDIN_PLACEHOLDER,
