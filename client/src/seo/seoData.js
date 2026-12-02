@@ -7,7 +7,7 @@ import { SERVICE_DETAILS_MAP } from '../components/services/serviceDetailsData.j
 
 export const SITE = {
   name: 'Sushita Ventures',
-  legalName: 'Sushita Ventures Pvt. Ltd.',
+  legalName: 'Sushita Ventures Private Limited',
   tagline: 'Where Trust Builds Wealth.',
   defaultUrl: 'https://sushitaventures.com',
   email: 'contact@sushitaventures.com',
@@ -34,7 +34,7 @@ export const SERVICES = [...new Map(Object.values(SERVICE_DETAILS_MAP).map((s) =
 export const HOME_FAQS = [
   {
     q: 'What does Sushita Ventures do?',
-    a: 'Sushita Ventures is a real estate consultancy that helps clients find, evaluate, lease, buy, sell and exchange property across hospitality, leasing, residential, commercial, industrial, land and distressed (sick) property segments.'
+    a: 'Sushita Ventures (Sushita Ventures Private Limited) is a real estate consultancy that helps clients find, evaluate, lease, buy, sell and exchange property across hospitality, leasing, residential, commercial, industrial, land and distressed (sick) property segments.'
   },
   {
     q: 'Which real estate services does Sushita Ventures offer?',
@@ -50,7 +50,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Who founded Sushita Ventures?',
-    a: 'Sushita Ventures Pvt. Ltd. is led by Founder & Managing Director Sunita Attri and Director & Co-Founder Er. Sushil Attri.'
+    a: 'Sushita Ventures Private Limited is led by Founder & Managing Director Sunita Attri and Director & Co-Founder Er. Sushil Attri.'
   }
 ];
 
@@ -76,6 +76,7 @@ export const organizationLd = (siteUrl) => ({
   '@id': `${siteUrl}/#organization`,
   name: SITE.name,
   legalName: SITE.legalName,
+  alternateName: [SITE.legalName, 'Sushita Ventures Pvt. Ltd.', 'Sushita Ventures Pvt Ltd'],
   slogan: SITE.tagline,
   url: `${siteUrl}/`,
   logo: abs(siteUrl, SITE.logo),
@@ -137,7 +138,7 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
       path,
       title: 'Sushita Ventures | Real Estate Consultancy in Zirakpur, Punjab',
       description:
-        'Sushita Ventures is a real estate consultancy in Zirakpur, Punjab for hotels & resorts, leasing, residential, commercial property,  industrial property, property exchange, land & plots and sick property.',
+        'Sushita Ventures Private Limited is a real estate consultancy in Zirakpur, Punjab for hotels & resorts, leasing, residential, commercial property, industrial property, property exchange, land & plots and sick property.',
       h1: 'Where Trust Builds Wealth',
       lcpImage: '/images/home/hero-hotel-resorts.webp',
       // must mirror the hero <source srcSet/sizes> so the preload is reused, not doubled
@@ -154,18 +155,18 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
   if (path === '/about') {
     return {
       path,
-      title: 'About Sushita Ventures | Founders, Vision & Values',
+      title: 'About Sushita Ventures Private Limited | Founders, Vision & Values',
       description:
-        'Meet the team behind Sushita Ventures Pvt. Ltd. — founders Sunita Attri and Er. Sushil Attri — and the vision, promise and values guiding our real estate consultancy.',
+        'About Sushita Ventures Private Limited, a real estate consultancy in Zirakpur, Punjab — founders Sunita Attri and Er. Sushil Attri, our leadership team, vision and values.',
       h1: 'More Than Property. A Vision Built on Possibility.',
       lcpImage: '/images/about/about-story-hero.jpg',
       summary: [
-        'Sushita Ventures was built around the belief that real estate is about more than locations, structures, and transactions.',
+        'Sushita Ventures Private Limited was built around the belief that real estate is about more than locations, structures, and transactions.',
         'Led by Founder & Managing Director Sunita Attri and Director & Co-Founder Er. Sushil Attri, the company is building a trusted real estate and multi-service corporate group with a presence across India and international markets.',
         'Our values: Integrity, Relationships, Perspective and Long-Term Value.'
       ],
       jsonLd: graph(
-        page({ '@type': 'AboutPage', name: 'About Sushita Ventures' }),
+        page({ '@type': 'AboutPage', name: `About ${SITE.legalName}` }),
         breadcrumbLd(siteUrl, [['Home', '/'], ['About', '/about']])
       )
     };

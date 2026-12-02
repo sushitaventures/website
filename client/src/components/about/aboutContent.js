@@ -12,7 +12,7 @@ export const FOUNDERS_DATA = [
     name: 'Sunita Attri',
     designation: 'Founder & Managing Director',
     rolesString: 'Entrepreneur | Motivational Speaker | Trainer | Career Counsellor',
-    bio: 'Sunita Attri is a visionary entrepreneur and the Managing Director of Sushita Ventures Pvt. Ltd., originally from Gurdaspur, Punjab. A former Government Lecturer, she left her government position in 2010 to pursue entrepreneurship and today leads the company towards becoming a globally recognised multi-service corporate group.',
+    bio: 'Sunita Attri is a visionary entrepreneur and the Managing Director of Sushita Ventures Private Limited, originally from Gurdaspur, Punjab. A former Government Lecturer, she left her government position in 2010 to pursue entrepreneurship and today leads the company towards becoming a globally recognised multi-service corporate group.',
     linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/sunita-attri.jpg',
     imageAlt: 'Sunita Attri - Founder & Managing Director, Sushita Ventures'
@@ -22,7 +22,7 @@ export const FOUNDERS_DATA = [
     name: 'Er. Sushil Attri',
     designation: 'Director & Co-Founder',
     rolesString: 'Engineer | Entrepreneur | Motivational Speaker | Business Strategist',
-    bio: 'Er. Sushil Attri is a Director of Sushita Ventures Pvt. Ltd., contributing to the company’s leadership and its vision of building a diversified multi-service corporate group across real estate, investment, construction and professional services, with a presence across India and international markets.',
+    bio: 'Er. Sushil Attri is a Director of Sushita Ventures Private Limited, contributing to the company’s leadership and its vision of building a diversified multi-service corporate group across real estate, investment, construction and professional services, with a presence across India and international markets.',
     linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/sushil-attri.jpg',
     imageAlt: 'Er. Sushil Attri - Director & Co-Founder, Sushita Ventures'
@@ -40,7 +40,7 @@ export const FOUNDERS_DATA = [
     id: '04',
     name: 'Adv. Surinder Mour',
     designation: 'Director Legal',
-    bio: 'Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Pvt. Ltd.',
+    bio: 'Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Private Limited',
     linkedin: LINKEDIN_PLACEHOLDER,
     image: '/images/founders/surinder-mour.jpg',
     imageAlt: 'Advocate Surinder Mour - Director Legal, Sushita Ventures'
@@ -57,7 +57,7 @@ export const VISION_DATA = {
 export const PROMISE_DATA = {
   title1: "We don't just connect people with properties.",
   title2: 'We connect people with opportunities.',
-  company: 'Sushita Ventures Pvt. Ltd.',
+  company: 'Sushita Ventures Private Limited',
   motto: 'Where Trust Builds Wealth.',
   description: 'At Sushita Ventures, every partnership and property mandate is built on fiduciary trust, strategic foresight, and sustainable value creation.'
 };

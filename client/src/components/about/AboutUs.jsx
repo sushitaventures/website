@@ -112,7 +112,7 @@ export const AboutUs = () => {
           <Heading>Every meaningful venture begins with a vision.</Heading>
           <Reveal className="ab-copy" variants={staggerContainer(0.15, 0.2)}>
             <motion.p variants={staggerItem}>
-              Sushita Ventures was built around the belief that real estate is about more than locations, structures, and transactions. It is about recognising potential, understanding aspirations, and creating opportunities that deliver lasting value.
+              Sushita Ventures Private Limited was built around the belief that real estate is about more than locations, structures, and transactions. It is about recognising potential, understanding aspirations, and creating opportunities that deliver lasting value.
             </motion.p>
             <motion.p variants={staggerItem}>
               Across commercial, industrial, hospitality, land, and property solutions, we approach every opportunity with a broader perspective — combining business understanding, thoughtful decisions, and a commitment to meaningful relationships.
