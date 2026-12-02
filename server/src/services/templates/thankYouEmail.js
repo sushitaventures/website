@@ -1,8 +1,8 @@
 /**
  * Thank-you email sent to a visitor after they submit the enquiry form.
  *
- * Design: a private letter from an advisor rather than a marketing blast. One memorable
- * element (the category photo, mounted like a print in a brochure); everything else quiet.
+ * Design: a private letter from an advisor rather than a marketing blast, with one
+ * colour panel (enquiry on deep gold, next steps on sand) as the memorable element.
  *
  * Built for email clients: table layout, inline styles, Manrope with Arial fallback.
  * Every image is an inline (cid) attachment from emailImages.generated.js, so nothing is
@@ -14,26 +14,18 @@ const INK = '#111412';
 const BODY = '#3B3F3A';
 const MUTED = '#74776E';
 const GOLD = '#A68C65';
-const MAT = '#F6F4EF';
+const GOLD_DEEP = '#7E6646'; // white text on this passes 4.5:1
+const GOLD_PALE = '#EFE3CF'; // light text on GOLD_DEEP
+const SAND = '#F4EEE3';
+const NUM = '#7E6646'; // step numerals on SAND
 const RULE = '#E6E0D4';
-const CANVAS = '#ECE7DD';
+const CANVAS = '#E7DFD0';
+const FOOT_TEXT = '#B9B3A6';
 const FONT = "Manrope, 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 const ADDRESS = '55-56, 3rd Floor, Sushma Infinium, Zirakpur, SAS Nagar, Punjab 140603';
 const PHONE_DISPLAY = '+91 99885 29555';
 const PHONE_TEL = '+919988529555';
-
-// Enquiry category -> key in EMAIL_IMAGES
-const CATEGORY_PHOTO = {
-  'Residential Property': 'residential',
-  'Commercial Property': 'commercial',
-  'Industrial Property': 'industrial',
-  'Land / Plots': 'land',
-  'Hotels / Hospitality': 'hotels',
-  Leasing: 'leasing',
-  'Exchange Property': 'exchange',
-  'Sick Property': 'sick'
-};
 
 const fmtDate = (d) =>
   new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
@@ -50,7 +42,6 @@ const fmtDate = (d) =>
  * @returns {{ html: string, attachments: object[] }} pass attachments to nodemailer as-is
  */
 export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail, reference, receivedAt }) => {
-  const photoKey = CATEGORY_PHOTO[category] || 'hotels';
   const firstName = name.split(' ')[0];
   const year = new Date().getFullYear();
   const safeCategory = String(category).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -59,7 +50,7 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
 
   const step = (n, text, last) => `
     <tr>
-      <td valign="top" width="28" style="padding:0 0 ${last ? 0 : 10}px;font-family:${FONT};font-size:14px;font-weight:700;color:${GOLD};line-height:22px;">${n}</td>
+      <td valign="top" width="28" style="padding:0 0 ${last ? 0 : 10}px;font-family:${FONT};font-size:14px;font-weight:800;color:${NUM};line-height:22px;">${n}</td>
       <td valign="top" style="padding:0 0 ${last ? 0 : 10}px;font-family:${FONT};font-size:14px;color:${BODY};line-height:22px;">${text}</td>
     </tr>`;
 
@@ -80,8 +71,7 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
     .sv-container { width: 100% !important; border-radius: 0 !important; }
     .sv-pad { padding-left: 22px !important; padding-right: 22px !important; }
     .sv-h1 { font-size: 30px !important; line-height: 36px !important; }
-    .sv-photo { width: 100% !important; height: auto !important; }
-    .sv-stack { display: block !important; width: 100% !important; padding: 0 0 18px !important; border-left: 0 !important; }
+    .sv-stack { display: block !important; width: 100% !important; box-sizing: border-box; padding: 22px !important; }
   }
 </style>
 </head>
@@ -91,7 +81,7 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${CANVAS};">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table role="presentation" class="sv-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:4px;">
+        <table role="presentation" class="sv-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:4px;border-top:4px solid ${GOLD};">
 
           <!-- Letterhead -->
           <tr>
@@ -113,28 +103,17 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
             </td>
           </tr>
 
-          <!-- The mounted photo -->
+          <!-- Colour panel: enquiry on deep gold, next steps on sand -->
           <tr>
             <td class="sv-pad" style="padding:28px 32px 0;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${MAT};border:1px solid ${GOLD};">
-                <tr><td style="padding:10px;">
-                  <img class="sv-photo" src="cid:sv-photo" width="514" height="240" alt="" style="display:block;border:0;width:514px;height:240px;">
-                </td></tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Enquiry + next steps, side by side on desktop -->
-          <tr>
-            <td class="sv-pad" style="padding:26px 32px 0;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-                <td class="sv-stack" valign="top" width="46%" style="padding-right:24px;">
-                  <div style="font-family:${FONT};font-size:12px;font-weight:600;color:${MUTED};">Your enquiry</div>
-                  <div style="font-family:${FONT};font-size:18px;line-height:24px;font-weight:700;color:${INK};padding-top:6px;">${interest}</div>
-                  <div style="font-family:${FONT};font-size:12px;line-height:18px;color:${MUTED};padding-top:6px;">${meta}</div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:6px;overflow:hidden;"><tr>
+                <td class="sv-stack" valign="top" width="42%" bgcolor="${GOLD_DEEP}" style="background:${GOLD_DEEP};padding:24px 22px;">
+                  <div style="font-family:${FONT};font-size:12px;font-weight:600;color:${GOLD_PALE};">Your enquiry</div>
+                  <div style="font-family:${FONT};font-size:20px;line-height:26px;font-weight:800;color:#FFFFFF;padding-top:8px;">${interest}</div>
+                  <div style="font-family:${FONT};font-size:12px;line-height:18px;color:${GOLD_PALE};padding-top:10px;">${meta}</div>
                 </td>
-                <td class="sv-stack" valign="top" style="border-left:1px solid ${RULE};padding-left:24px;">
-                  <div style="font-family:${FONT};font-size:12px;font-weight:600;color:${MUTED};padding-bottom:8px;">What happens next</div>
+                <td class="sv-stack" valign="top" bgcolor="${SAND}" style="background:${SAND};padding:24px 22px;">
+                  <div style="font-family:${FONT};font-size:12px;font-weight:600;color:${MUTED};padding-bottom:10px;">What happens next</div>
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                     ${step(1, 'We review your requirement, location and budget.')}
                     ${step(2, 'An advisor calls you to understand your goals.')}
@@ -170,10 +149,10 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
 
           <!-- Footer -->
           <tr>
-            <td class="sv-pad" style="padding:18px 32px 22px;border-top:1px solid ${RULE};font-family:${FONT};font-size:11px;line-height:18px;color:${MUTED};">
+            <td class="sv-pad" bgcolor="${INK}" style="background:${INK};padding:20px 32px 22px;border-top:3px solid ${GOLD};border-radius:0 0 4px 4px;font-family:${FONT};font-size:11px;line-height:18px;color:${FOOT_TEXT};">
               Sushita Ventures Private Limited, ${ADDRESS}<br>
-              <a href="mailto:${contactEmail}" style="color:${MUTED};">${contactEmail}</a>&nbsp;&nbsp;
-              <a href="${siteUrl}" style="color:${MUTED};">${siteUrl.replace(/^https?:\/\//, '')}</a><br>
+              <a href="mailto:${contactEmail}" style="color:${GOLD_PALE};">${contactEmail}</a>&nbsp;&nbsp;
+              <a href="${siteUrl}" style="color:${GOLD_PALE};">${siteUrl.replace(/^https?:\/\//, '')}</a><br>
               You received this because you sent an enquiry through our website. &copy; ${year}
             </td>
           </tr>
@@ -196,8 +175,7 @@ export const buildThankYouEmail = ({ name, category, city, siteUrl, contactEmail
   return {
     html,
     attachments: [
-      inline('sv-logo', 'logo', 'image/png', 'sushita-ventures.png'),
-      inline('sv-photo', photoKey, 'image/jpeg', `${photoKey}.jpg`)
+      inline('sv-logo', 'logo', 'image/png', 'sushita-ventures.png')
     ]
   };
 };
