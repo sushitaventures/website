@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { env } from '../config/env.js';
 import { Enquiry } from '../models/Enquiry.js';
-import { buildThankYouHtml, LOGO_ATTACHMENT } from './templates/thankYouEmail.js';
+import { buildThankYouEmail } from './templates/thankYouEmail.js';
 import { getEnquiryRecipients, DEFAULT_ENQUIRY_RECIPIENT } from '../models/NotificationSettings.js';
 
 // Recipients come from the admin panel (default contact@sushitaventures.com); only SMTP login is needed here.
@@ -118,18 +118,20 @@ export const sendEnquiryThankYou = async (enquiry) => {
 const deliverThankYou = async (enquiry) => {
   if (!isMailConfigured()) return { status: 'not_configured', error: 'SMTP settings are not configured on the server.' };
   if (!enquiry.email) return { status: 'skipped' };
-  const html = buildThankYouHtml({
+  const { html, attachments } = buildThankYouEmail({
     name: escapeHtml(enquiry.fullName),
-    category: escapeHtml(enquiry.lookingFor),
+    category: enquiry.lookingFor, // raw: picks the photo, escaped inside the template
     city: escapeHtml(enquiry.city || ''),
     siteUrl: env.SITE_URL,
-    contactEmail: DEFAULT_ENQUIRY_RECIPIENT
+    contactEmail: DEFAULT_ENQUIRY_RECIPIENT,
+    reference: enquiry._id ? `SV-${String(enquiry._id).slice(-6).toUpperCase()}` : '',
+    receivedAt: enquiry.createdAt
   });
   const text = `Dear ${enquiry.fullName},
 
-Thank you for your enquiry about ${enquiry.lookingFor}. We have received your details, and a member of our team will get in touch with you shortly.
+Thank you for your enquiry about ${enquiry.lookingFor}. One of our advisors will read it personally and call you to talk it through.
 
-If you would like to add anything in the meantime, simply reply to this email.
+To speak to us sooner, call +91 99885 29555. To add anything, reply to this email.
 
 Warm regards,
 Team Sushita Ventures
@@ -143,7 +145,7 @@ Team Sushita Ventures
       subject: 'Thank you for contacting Sushita Ventures',
       html,
       text,
-      attachments: [LOGO_ATTACHMENT]
+      attachments
     });
     return { status: 'sent' };
   } catch (error) {
