@@ -102,6 +102,20 @@ export const AdminEnquiriesPage = () => {
     }
   };
 
+  const sendThankYou = async (row) => {
+    setBusyId(row._id);
+    try {
+      const res = await apiClient.post(`/admin/enquiries/${row._id}/send-thank-you`, {});
+      replaceRow(res.data.enquiry);
+      toast(`Thank-you email sent to ${row.email}.`);
+    } catch (err) {
+      if (err.details?.enquiry) replaceRow(err.details.enquiry);
+      toast(err.message || 'Thank-you email could not be sent.', 'error');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const saveRecipients = async (e) => {
     e.preventDefault();
     try {
@@ -227,6 +241,19 @@ export const AdminEnquiriesPage = () => {
                             {busyId === r._id ? 'Sending…' : 'Send again'}
                           </button>
                         )}
+                      </div>
+
+                      <div className="adm-field">
+                        <span className="adm-label">Thank-you email</span>
+                        <div>
+                          {r.thankYou?.status
+                            ? <Chip tone={MAIL[r.thankYou.status]?.tone}>{MAIL[r.thankYou.status]?.label}</Chip>
+                            : <span className="adm-row-meta">Not recorded</span>}
+                        </div>
+                        {r.thankYou?.error && r.thankYou.status !== 'sent' && <span className="adm-mail-error">{r.thankYou.error}</span>}
+                        <button type="button" className="adm-btn adm-btn-sm" style={{ alignSelf: 'flex-start' }} disabled={busyId === r._id} onClick={() => sendThankYou(r)}>
+                          {busyId === r._id ? 'Sending…' : r.thankYou?.status === 'sent' ? 'Send thank-you again' : 'Send thank-you email'}
+                        </button>
                       </div>
 
                       <a className="adm-btn adm-btn-gold" href={`tel:${r.phoneNumber}`}>Call {r.fullName.split(' ')[0]}</a>

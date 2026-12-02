@@ -4,6 +4,7 @@ import {
   getEnquiry,
   updateEnquiryStatus,
   resendEnquiryEmail,
+  sendThankYouEmail,
   getRecipients,
   updateRecipients
 } from '../../controllers/admin/enquiries.controller.js';
@@ -28,5 +29,8 @@ router.patch('/:id', updateEnquiryStatus);
 
 // POST /api/v1/admin/enquiries/:id/resend-email
 router.post('/:id/resend-email', resendEnquiryEmail);
+
+// POST /api/v1/admin/enquiries/:id/send-thank-you
+router.post('/:id/send-thank-you', sendThankYouEmail);
 
 export default router;

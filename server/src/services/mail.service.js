@@ -99,7 +99,25 @@ const sendWithRetry = async (message, attempts = 3) => {
  * Replies go to the team inbox, not the no-reply sender.
  */
 export const sendEnquiryThankYou = async (enquiry) => {
-  if (!isMailConfigured() || !enquiry.email) return { status: 'skipped' };
+  const result = await deliverThankYou(enquiry);
+  if (enquiry._id && result.status !== 'skipped') {
+    await Enquiry.updateOne(
+      { _id: enquiry._id },
+      {
+        $set: {
+          'thankYou.status': result.status,
+          'thankYou.error': (result.error || '').slice(0, 500),
+          ...(result.status === 'sent' && { 'thankYou.sentAt': new Date() })
+        }
+      }
+    ).catch(() => {});
+  }
+  return result;
+};
+
+const deliverThankYou = async (enquiry) => {
+  if (!isMailConfigured()) return { status: 'not_configured', error: 'SMTP settings are not configured on the server.' };
+  if (!enquiry.email) return { status: 'skipped' };
   const html = buildThankYouHtml({
     name: escapeHtml(enquiry.fullName),
     category: escapeHtml(enquiry.lookingFor),

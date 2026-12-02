@@ -80,6 +80,12 @@ const enquirySchema = new mongoose.Schema(
       sentAt: { type: Date, default: null },
       messageId: { type: String, default: '' },
       error: { type: String, default: '' }
+    },
+    // Delivery state of the thank-you email to the visitor (absent on leads from before tracking)
+    thankYou: {
+      status: { type: String, enum: ['sent', 'failed', 'not_configured'] },
+      sentAt: { type: Date, default: null },
+      error: { type: String, default: '' }
     }
   },
   {

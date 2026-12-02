@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { Enquiry } from '../../models/Enquiry.js';
 import { sendSuccess, sendError } from '../../utils/response.js';
-import { sendEnquiryNotification, isMailConfigured } from '../../services/mail.service.js';
+import { sendEnquiryNotification, sendEnquiryThankYou, isMailConfigured } from '../../services/mail.service.js';
 import { NotificationSettings, DEFAULT_ENQUIRY_RECIPIENT } from '../../models/NotificationSettings.js';
 
 const LEAD_STATUSES = Enquiry.schema.path('status').enumValues;
@@ -122,6 +122,35 @@ export const resendEnquiryEmail = async (req, res) => {
   } catch (error) {
     console.error('[AdminEnquiries] Resend error:', error.message);
     return sendError(res, { statusCode: 500, code: 'RESEND_ERROR', message: 'Failed to resend email.' });
+  }
+};
+
+/** POST /admin/enquiries/:id/send-thank-you — (re)send the thank-you email to the visitor */
+export const sendThankYouEmail = async (req, res) => {
+  if (Enquiry.db.readyState !== 1) return dbUnavailable(res);
+  if (!mongoose.isValidObjectId(req.params.id)) return invalidId(res);
+  try {
+    const existing = await Enquiry.findById(req.params.id).lean();
+    if (!existing) return sendError(res, { statusCode: 404, code: 'NOT_FOUND', message: 'Enquiry not found.' });
+
+    const result = await sendEnquiryThankYou(existing);
+    const enquiry = await Enquiry.findById(req.params.id).lean();
+
+    if (result.status === 'sent') {
+      return sendSuccess(res, { message: 'Thank-you email sent.', data: { enquiry } });
+    }
+    return sendError(res, {
+      statusCode: result.status === 'not_configured' ? 503 : 502,
+      code: result.status === 'not_configured' ? 'MAIL_NOT_CONFIGURED' : 'MAIL_SEND_FAILED',
+      message:
+        result.status === 'not_configured'
+          ? 'Email is not configured on the server (SMTP settings missing).'
+          : `Email could not be sent: ${result.error || 'no email address on this enquiry'}`,
+      details: { enquiry }
+    });
+  } catch (error) {
+    console.error('[AdminEnquiries] Thank-you error:', error.message);
+    return sendError(res, { statusCode: 500, code: 'THANK_YOU_ERROR', message: 'Failed to send thank-you email.' });
   }
 };
 
