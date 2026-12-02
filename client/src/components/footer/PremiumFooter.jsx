@@ -273,6 +273,32 @@ export const PremiumFooter = () => {
           ))}
         </div>
 
+        <section className="ft-disclaimer" aria-label="Disclaimer">
+          <h3 className="ft-title">Disclaimer</h3>
+          <ol>
+            <li>
+              All website content, images, prices, floor plans, specifications,
+              and offers are for general information only and do not constitute
+              a legal offer or commitment.
+            </li>
+            <li>
+              Sushita Ventures acts solely as a real estate consultant, not as a
+              project developer or promoter. Project details and prices are
+              subject to change without notice.
+            </li>
+            <li>
+              We are not any type of financial advisors. Buyers must
+              independently verify RERA registration, approvals, property
+              details, pricing, area, and possession timelines before purchase.
+            </li>
+            <li>
+              Buyers are advised to conduct complete due diligence and seek
+              professional advice. Sushita Ventures shall not be liable for any
+              loss arising from reliance on website information.
+            </li>
+          </ol>
+        </section>
+
         <div className="ft-bottom">
           <p className="ft-copy">
             &copy; {new Date().getFullYear()} Sushita Ventures. All rights

@@ -152,6 +152,16 @@
   will-change: transform, color;
 }
 
+.ft-disclaimer {
+  padding: 1rem 0 1.25rem;
+  border-top: 1px solid rgba(232, 225, 213, 0.1);
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(232, 225, 213, 0.72);
+}
+.ft-disclaimer ol { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+
 .ft-bottom {
   display: flex;
   flex-wrap: wrap;
