@@ -125,6 +125,21 @@ export const resendEnquiryEmail = async (req, res) => {
   }
 };
 
+/** DELETE /admin/enquiries/:id — permanently remove a lead */
+export const deleteEnquiry = async (req, res) => {
+  if (Enquiry.db.readyState !== 1) return dbUnavailable(res);
+  if (!mongoose.isValidObjectId(req.params.id)) return invalidId(res);
+  try {
+    const deleted = await Enquiry.findByIdAndDelete(req.params.id).lean();
+    if (!deleted) return sendError(res, { statusCode: 404, code: 'NOT_FOUND', message: 'Enquiry not found.' });
+    console.log(`[AdminEnquiries] Enquiry ${req.params.id} deleted by ${req.adminUser?.email || 'admin'}`);
+    return sendSuccess(res, { message: 'Enquiry deleted.', data: { id: req.params.id } });
+  } catch (error) {
+    console.error('[AdminEnquiries] Delete error:', error.message);
+    return sendError(res, { statusCode: 500, code: 'DELETE_ERROR', message: 'Failed to delete enquiry.' });
+  }
+};
+
 /** POST /admin/enquiries/:id/send-thank-you — (re)send the thank-you email to the visitor */
 export const sendThankYouEmail = async (req, res) => {
   if (Enquiry.db.readyState !== 1) return dbUnavailable(res);

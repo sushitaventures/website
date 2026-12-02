@@ -28,6 +28,7 @@ export const AdminEnquiriesPage = () => {
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   const [tab, setTab] = useState('');
   const [q, setQ] = useState('');
@@ -113,6 +114,21 @@ export const AdminEnquiriesPage = () => {
       toast(err.message || 'Thank-you email could not be sent.', 'error');
     } finally {
       setBusyId(null);
+    }
+  };
+
+  const remove = async (row) => {
+    setBusyId(row._id);
+    try {
+      await apiClient.delete(`/admin/enquiries/${row._id}`);
+      setOpen(null);
+      toast('Enquiry deleted.');
+      await load(); // refreshes list, tab counts and pagination
+    } catch (err) {
+      toast(err.message || 'Enquiry could not be deleted.', 'error');
+    } finally {
+      setBusyId(null);
+      setConfirmDelete(null);
     }
   };
 
@@ -257,6 +273,18 @@ export const AdminEnquiriesPage = () => {
                       </div>
 
                       <a className="adm-btn adm-btn-gold" href={`tel:${r.phoneNumber}`}>Call {r.fullName.split(' ')[0]}</a>
+                      {confirmDelete === r._id ? (
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button type="button" className="adm-btn adm-btn-danger" disabled={busyId === r._id} onClick={() => remove(r)}>
+                            {busyId === r._id ? 'Deleting…' : 'Yes, delete permanently'}
+                          </button>
+                          <button type="button" className="adm-btn" onClick={() => setConfirmDelete(null)}>Keep</button>
+                        </div>
+                      ) : (
+                        <button type="button" className="adm-btn adm-btn-danger" disabled={busyId === r._id} onClick={() => setConfirmDelete(r._id)}>
+                          Delete enquiry
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
