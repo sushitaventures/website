@@ -56,7 +56,7 @@ export const ServicesScrollGrid = () => {
           const pin = ScrollTrigger.create({
             trigger: section,
             start: "top top",
-            end: "+=150%",
+            end: "+=80%",
             pin: true,
           });
 
@@ -66,7 +66,7 @@ export const ServicesScrollGrid = () => {
                 trigger: section,
                 start: "top center",
                 end: () => pin.end,
-                scrub: 1,
+                scrub: 0.5,
                 invalidateOnRefresh: true,
               },
             })
@@ -90,7 +90,7 @@ export const ServicesScrollGrid = () => {
             })
             .from(
               ".ssg-card--side",
-              { opacity: 0, scale: 0.85, stagger: 0.08, ease: "power2.out" },
+              { opacity: 0, scale: 0.85, duration: 0.3, stagger: 0.05, ease: "power2.out" },
               0.35,
             )
             // Text follows the images quickly: short, tight reveals right as the cards settle

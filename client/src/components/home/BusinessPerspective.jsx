@@ -20,8 +20,6 @@ export const BusinessPerspective = () => {
       if (!sectionRef.current) return;
 
       if (mediaRef.current) {
-        const img = mediaRef.current.querySelector('.perspective-img');
-
         gsap.fromTo(
           mediaRef.current,
           { clipPath: 'inset(12% 0% 12% 0%)', opacity: 0 },
@@ -37,24 +35,6 @@ export const BusinessPerspective = () => {
             },
           }
         );
-
-        if (img) {
-          gsap.fromTo(
-            img,
-            { yPercent: -6, scale: 1.06 },
-            {
-              yPercent: 6,
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.2,
-              },
-            }
-          );
-        }
       }
     },
     { scope: sectionRef }
@@ -105,12 +85,11 @@ export const BusinessPerspective = () => {
               <source srcSet="/images/home/business-perspective-640.webp 640w, /images/home/business-perspective.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" type="image/webp" />
               <img
                 src="/images/home/business-perspective.jpg"
-                alt="Monumental contemporary mixed-use architecture integrated with landscape"
+                alt="Sushita Ventures — Where Trust Builds Wealth: premium real estate and hospitality investment opportunities across India, covering hotels and resorts, land and plots, commercial, industrial and residential property"
                 className="perspective-img"
                 loading="lazy"
               />
             </picture>
-            <div className="perspective-scrim" />
           </div>
         </div>
 

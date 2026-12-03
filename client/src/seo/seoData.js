@@ -15,7 +15,7 @@ export const SITE = {
   telephone: '+91-9988529555',
   sameAs: [], // full profile URLs: LinkedIn company page, Instagram, Facebook, Google Business…
   logo: '/images/branding/logo.png',
-  ogImage: '/images/home/hero-hotel-resorts.jpg',
+  ogImage: '/images/home/hero-1.jpg',
   locale: 'en_IN',
   address: {
     streetAddress: '55-56, 3rd Floor, Sushma Infinium',
@@ -140,9 +140,9 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
       description:
         'Sushita Ventures Private Limited is a real estate consultancy in Zirakpur, Punjab for hotels & resorts, leasing, residential, commercial property, industrial property, property exchange, land & plots and sick property.',
       h1: 'Where Trust Builds Wealth',
-      lcpImage: '/images/home/hero-hotel-resorts.webp',
+      lcpImage: '/images/home/hero-1.webp',
       // must mirror the hero <source srcSet/sizes> so the preload is reused, not doubled
-      lcpSrcset: '/images/home/hero-hotel-resorts-640.webp 640w, /images/home/hero-hotel-resorts.webp 1376w',
+      lcpSrcset: '/images/home/hero-1-640.webp 640w, /images/home/hero-1.webp 1376w',
       summary: [
         'Sushita Ventures is a real estate consultancy that recognises potential, understands aspirations and identifies opportunities that create lasting value.',
         'Across hospitality, leasing, residential, commercial property,   industrial property, we approach every opportunity with a broader perspective.'

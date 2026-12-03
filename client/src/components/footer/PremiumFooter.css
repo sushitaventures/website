@@ -159,9 +159,9 @@
   font-size: 0.75rem;
   line-height: 1.6;
   color: rgba(232, 225, 213, 0.72);
-  text-align: center;
+  text-align: left;
 }
-.ft-disclaimer p { max-width: 60rem; margin: 0 auto; }
+.ft-disclaimer ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
 
 .ft-bottom {
   display: flex;

@@ -8,24 +8,27 @@ import { useAfterLoad } from "../../utils/useAfterLoad.js";
 const HERO_SLIDES = [
   {
     id: 1,
-    image: "/images/home/hero-hotel-resorts.webp",
-    fallback: "/images/home/hero-hotel-resorts.jpg",
-    category: "Hotel & Resorts",
-    alt: "Luxury contemporary hotel and resort architecture with infinity reflection pool",
+    image: "/images/home/hero-1.webp",
+    fallback: "/images/home/hero-1.jpg",
+    alt: "Luxury resort entrance with fountains and landscaped gardens at golden hour",
   },
   {
     id: 2,
-    image: "/images/home/hero-commercial.webp",
-    fallback: "/images/home/hero-commercial.jpg",
-    category: "Commercial Property",
-    alt: "Ultra-premium contemporary commercial architecture and corporate towers",
+    image: "/images/home/hero-2.webp",
+    fallback: "/images/home/hero-2.jpg",
+    alt: "Sunset plaza with fountains, glass office towers and retail promenade",
   },
   {
     id: 3,
-    image: "/images/home/hero-industrial.webp",
-    fallback: "/images/home/hero-industrial.jpg",
-    category: "Industrial Property",
-    alt: "High-end industrial logistics campus architecture",
+    image: "/images/home/hero-3.webp",
+    fallback: "/images/home/hero-3.jpg",
+    alt: "Contemporary luxury mall frontage with glass atrium and fountain court",
+  },
+  {
+    id: 4,
+    image: "/images/home/hero-4.webp",
+    fallback: "/images/home/hero-4.jpg",
+    alt: "Multi-level shopping mall interior under a glass roof",
   },
 ];
 

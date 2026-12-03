@@ -275,19 +275,28 @@ export const PremiumFooter = () => {
 
         <section className="ft-disclaimer" aria-label="Disclaimer">
           <h3 className="ft-title">Disclaimer</h3>
-          <p>
-            All website content, images, prices, floor plans, specifications,
-            and offers are for general information only and do not constitute a
-            legal offer or commitment. Sushita Ventures acts solely as a real
-            estate consultant, not as a project developer or promoter. Project
-            details and prices are subject to change without notice. We are not
-            any type of financial advisors. Buyers must independently verify
-            RERA registration, approvals, property details, pricing, area, and
-            possession timelines before purchase. Buyers are advised to conduct
-            complete due diligence and seek professional advice. Sushita
-            Ventures shall not be liable for any loss arising from reliance on
-            website information.
-          </p>
+          <ul>
+            <li>
+              All website content, images, prices, floor plans, specifications,
+              and offers are for general information only, do not constitute a
+              legal offer or commitment, and are subject to change without
+              notice.
+            </li>
+            <li>
+              Sushita Ventures acts solely as a real estate consultant, not as a
+              project developer, promoter, or financial advisor.
+            </li>
+            <li>
+              Buyers must independently verify RERA registration, approvals,
+              property details, pricing, area, and possession timelines, conduct
+              complete due diligence, and seek professional advice before
+              purchase.
+            </li>
+            <li>
+              Sushita Ventures shall not be liable for any loss arising from
+              reliance on website information.
+            </li>
+          </ul>
         </section>
 
         <div className="ft-bottom">

@@ -167,6 +167,18 @@
   align-items: start;
 }
 
+/* Founders (first two profiles): framed in gold so they stand out from the rest of the team */
+.ab-founder:nth-child(-n + 2) {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(166, 140, 101, 0.55);
+  border-radius: var(--radius-sm, 6px);
+  background: linear-gradient(160deg, rgba(166, 140, 101, 0.14), rgba(166, 140, 101, 0.03) 60%);
+  box-shadow: 0 18px 40px -24px rgba(166, 140, 101, 0.45);
+}
+.ab-founder:nth-child(-n + 2) .ab-founder-photo {
+  box-shadow: 0 0 0 2px var(--ab-gold);
+}
+
 .ab-founder-photo {
   aspect-ratio: 4 / 5;
   overflow: hidden;
