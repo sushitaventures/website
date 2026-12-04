@@ -57,6 +57,7 @@ const FounderModal = ({ founder, onClose }) => {
     <dialog
       ref={ref}
       className="ab-modal"
+      data-lenis-prevent
       aria-labelledby="ab-modal-name"
       onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current.close()}

@@ -2,7 +2,32 @@ import { useEffect, useState } from 'react';
 import { apiClient } from '../../services/apiClient.js';
 import { PageHead, Switch, Chip, useToast, fmtDate } from '../../components/admin/AdminUI.jsx';
 
-const EMPTY = { title: '', shortDescription: '', ctaLabel: '', ctaUrl: '', live: false, startDate: '', endDate: '' };
+const SIZES = [
+  { value: 'small', label: 'Small', px: 480 },
+  { value: 'medium', label: 'Medium', px: 640 },
+  { value: 'large', label: 'Large', px: 860 }
+];
+
+const EMPTY = { imageUrl: '', ctaLabel: '', size: 'medium', live: false, startDate: '', endDate: '' };
+
+const fmtKb = (bytes) => (bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`);
+
+// Shrink the uploaded image in the browser (max 1720px = 2× the largest popup width, WebP) so it can be stored with the offer.
+const readImage = (file) => new Promise((resolve, reject) => {
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  img.onload = () => {
+    const scale = Math.min(1, 1720 / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    resolve({ dataUrl: canvas.toDataURL('image/webp', 0.85), original: `${img.width} × ${img.height} px · ${fmtKb(file.size)}` });
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not an image we can read.')); };
+  img.src = url;
+});
 
 // The website shows an offer only when it is published AND active — one switch here sets both.
 const isLive = (o) => o.active && o.status === 'published';
@@ -31,6 +56,7 @@ export const AdminOffersPage = () => {
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [imgInfo, setImgInfo] = useState({ original: '', saved: '' });
 
   const load = async () => {
     try {
@@ -52,13 +78,13 @@ export const AdminOffersPage = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [editing]);
 
-  const openNew = () => { setForm(EMPTY); setEditing({}); };
+  const openNew = () => { setForm(EMPTY); setImgInfo({ original: '', saved: '' }); setEditing({}); };
   const openEdit = (o) => {
+    setImgInfo({ original: '', saved: '' });
     setForm({
-      title: o.title || '',
-      shortDescription: o.shortDescription || '',
+      imageUrl: o.imageUrl || '',
+      size: o.size || 'medium',
       ctaLabel: o.ctaLabel || '',
-      ctaUrl: o.ctaUrl || '',
       live: isLive(o),
       startDate: toInputDate(o.startDate),
       endDate: toInputDate(o.endDate)
@@ -68,6 +94,7 @@ export const AdminOffersPage = () => {
 
   const toPayload = ({ live, ...f }) => ({
     ...f,
+    ctaUrl: '/contact', // the offer button always opens the Contact Us page
     startDate: fromInputDate(f.startDate, false),
     endDate: fromInputDate(f.endDate, true),
     active: live,
@@ -76,6 +103,7 @@ export const AdminOffersPage = () => {
 
   const save = async (e) => {
     e.preventDefault();
+    if (!form.imageUrl) return toast('Please add an offer image.', 'error');
     setSaving(true);
     try {
       if (editing?._id) await apiClient.patch(`/admin/offers/${editing._id}`, toPayload(form));
@@ -115,6 +143,17 @@ export const AdminOffersPage = () => {
 
   const liveCount = offers.filter(isLive).length;
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const pickImage = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const { dataUrl, original } = await readImage(file);
+      setImgInfo((i) => ({ ...i, original }));
+      setForm((f) => ({ ...f, imageUrl: dataUrl }));
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  };
 
   return (
     <div className="adm-page">
@@ -138,13 +177,14 @@ export const AdminOffersPage = () => {
         ) : (
           offers.map((o) => (
             <div key={o._id} className="adm-offer">
+              {o.imageUrl && <img className="adm-offer-thumb" src={o.imageUrl} alt="" />}
               <div style={{ minWidth: 0, flex: '1 1 320px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <h3>{o.title}</h3>
+                  <h3>{o.title || o.ctaLabel || 'Offer'}</h3>
                   {isLive(o) ? <Chip tone="green">On website</Chip> : <Chip>Hidden</Chip>}
                   {scheduleText(o) && <span className="adm-hint">{scheduleText(o)}</span>}
                 </div>
-                <p>{o.shortDescription}</p>
+                {o.shortDescription && <p>{o.shortDescription}</p>}
               </div>
 
               <div className="adm-offer-actions">
@@ -166,30 +206,42 @@ export const AdminOffersPage = () => {
 
       {editing && (
         <div className="adm-drawer-backdrop" onMouseDown={(e) => e.target === e.currentTarget && setEditing(null)}>
-          <form className="adm-drawer" role="dialog" aria-modal="true" aria-labelledby="offer-drawer-title" onSubmit={save}>
+          <form className="adm-drawer" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="offer-drawer-title" onSubmit={save}>
             <h2 id="offer-drawer-title">{editing._id ? 'Edit offer' : 'New offer'}</h2>
 
+            <div className="adm-offer-layout">
             <div className="adm-form">
               <div className="adm-field">
-                <label className="adm-label" htmlFor="of-title">Headline</label>
-                <input id="of-title" className="adm-input" required maxLength={120} value={form.title} onChange={set('title')} placeholder="Festive offer on premium villas" autoFocus />
+                <label className="adm-label" htmlFor="of-image">Offer image</label>
+                <input id="of-image" type="file" accept="image/png,image/jpeg,image/webp" className="adm-input" onChange={pickImage} />
+                <span className="adm-hint">Recommended: <strong>{SIZES.find((z) => z.value === form.size).px * 2} px wide</strong> (2× the popup width, for sharp phones and laptops), landscape 16:9 works best. PNG, JPEG or WebP.</span>
+                {imgInfo.original && <span className="adm-hint">Uploaded: {imgInfo.original}</span>}
+                {imgInfo.saved && <span className="adm-hint">Saved as: {imgInfo.saved}</span>}
               </div>
 
               <div className="adm-field">
-                <label className="adm-label" htmlFor="of-desc">Message</label>
-                <textarea id="of-desc" className="adm-textarea" required maxLength={300} value={form.shortDescription} onChange={set('shortDescription')} placeholder="One or two sentences about the offer." />
-                <span className="adm-hint">{form.shortDescription.length}/300</span>
+                <label className="adm-label" htmlFor="of-cta">Button text</label>
+                <input id="of-cta" className="adm-input" maxLength={50} value={form.ctaLabel} onChange={set('ctaLabel')} placeholder="Enquire now" />
+                <span className="adm-hint">The button opens the Contact Us page.</span>
               </div>
 
-              <div className="adm-grid-2">
-                <div className="adm-field">
-                  <label className="adm-label" htmlFor="of-cta">Button text</label>
-                  <input id="of-cta" className="adm-input" maxLength={50} value={form.ctaLabel} onChange={set('ctaLabel')} placeholder="Enquire now" />
+              <div className="adm-field">
+                <span className="adm-label" id="of-size-label">Popup size</span>
+                <div className="adm-seg" role="radiogroup" aria-labelledby="of-size-label">
+                  {SIZES.map((z) => (
+                    <button
+                      key={z.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={form.size === z.value}
+                      className={`adm-seg-btn${form.size === z.value ? ' is-on' : ''}`}
+                      onClick={() => setForm((f) => ({ ...f, size: z.value }))}
+                    >
+                      {z.label} <span className="adm-hint">{z.px}px</span>
+                    </button>
+                  ))}
                 </div>
-                <div className="adm-field">
-                  <label className="adm-label" htmlFor="of-url">Button link</label>
-                  <input id="of-url" className="adm-input" value={form.ctaUrl} onChange={set('ctaUrl')} placeholder="/contact" />
-                </div>
+                <span className="adm-hint">On phones the popup always fits the screen width.</span>
               </div>
 
               <div className="adm-grid-2">
@@ -205,15 +257,27 @@ export const AdminOffersPage = () => {
               <span className="adm-hint" style={{ marginTop: -10 }}>Leave the dates empty to show it until you switch it off.</span>
 
               <Switch id="of-live" checked={form.live} onChange={(v) => setForm((f) => ({ ...f, live: v }))} label="Show on website" hint="Visitors see it as a popup on the homepage." />
+            </div>
 
-              <div className="adm-field">
-                <span className="adm-label">Preview</span>
+              <div className="adm-field adm-offer-preview">
+                <span className="adm-label">Preview <span className="adm-hint">(actual size on the website)</span></span>
                 <div className="adm-preview">
-                  <div className="adm-preview-card">
-                    <h4>{form.title || 'Your headline'}</h4>
-                    <p>{form.shortDescription || 'Your message appears here.'}</p>
-                    {form.ctaLabel && <span>{form.ctaLabel}</span>}
+                  <div className="adm-preview-media" style={{ width: `min(${SIZES.find((z) => z.value === form.size).px}px, 100%)` }}>
+                    {form.imageUrl ? (
+                      <img
+                        src={form.imageUrl}
+                        alt="Offer preview"
+                        onLoad={(e) => {
+                          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                          setImgInfo((i) => ({ ...i, saved: `${w} × ${h} px · ${fmtKb(form.imageUrl.length * 0.75)}` }));
+                        }}
+                      />
+                    ) : (
+                      <div className="adm-preview-empty">Your offer image appears here.</div>
+                    )}
+                    <span className="adm-preview-x" aria-hidden="true">×</span>
                   </div>
+                  <span className="adm-preview-cta">{form.ctaLabel || 'Enquire now'} →</span>
                 </div>
               </div>
             </div>

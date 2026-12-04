@@ -5,20 +5,22 @@ const isValidUrl = (val) => {
   if (!val) return true;
   return /^(https?:\/\/|\/|#)/i.test(val);
 };
+// Offer images are uploaded from the admin panel and stored inline as data URLs (no file storage on the host).
+const isValidImage = (val) => !val || isValidUrl(val) || /^data:image\/(png|jpe?g|webp);base64,/i.test(val);
 
 const offerSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, 'Offer title is required'],
       trim: true,
-      maxlength: [120, 'Title cannot exceed 120 characters']
+      maxlength: [120, 'Title cannot exceed 120 characters'],
+      default: ''
     },
     shortDescription: {
       type: String,
-      required: [true, 'Short description is required'],
       trim: true,
-      maxlength: [300, 'Short description cannot exceed 300 characters']
+      maxlength: [300, 'Short description cannot exceed 300 characters'],
+      default: ''
     },
     fullDescription: {
       type: String,
@@ -29,9 +31,10 @@ const offerSchema = new mongoose.Schema(
     imageUrl: {
       type: String,
       trim: true,
+      maxlength: [3_000_000, 'Image is too large'],
       validate: {
-        validator: isValidUrl,
-        message: 'Image URL must be a valid HTTP/HTTPS or relative URL'
+        validator: isValidImage,
+        message: 'Image must be a PNG, JPEG or WebP upload, or a valid URL'
       },
       default: ''
     },
@@ -49,6 +52,12 @@ const offerSchema = new mongoose.Schema(
         message: 'CTA URL must be a valid URL or path'
       },
       default: ''
+    },
+    // Display width of the popup on the website: small 480px, medium 640px, large 860px
+    size: {
+      type: String,
+      enum: { values: ['small', 'medium', 'large'], message: 'Size must be small, medium or large' },
+      default: 'medium'
     },
     status: {
       type: String,

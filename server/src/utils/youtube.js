@@ -66,7 +66,8 @@ export const parseYouTubeUrl = (rawUrl) => {
     if (parts.length >= 2) {
       videoId = parts[1];
     }
-  } else if (parsed.pathname.startsWith('/v/')) {
+  } else if (/^\/(v|shorts|live)\//.test(parsed.pathname)) {
+    // Formats: /v/VIDEO_ID, /shorts/VIDEO_ID (YouTube Shorts), /live/VIDEO_ID
     const parts = parsed.pathname.split('/').filter(Boolean);
     if (parts.length >= 2) {
       videoId = parts[1];

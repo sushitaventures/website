@@ -35,7 +35,7 @@ export const getPublicOffers = async (req, res) => {
     };
 
     const offers = await Offer.find(query)
-      .select('title shortDescription fullDescription imageUrl ctaLabel ctaUrl updatedAt')
+      .select('title shortDescription fullDescription imageUrl ctaLabel ctaUrl size updatedAt')
       .sort({ updatedAt: -1 })
       .lean();
 

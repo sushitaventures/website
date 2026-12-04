@@ -121,7 +121,7 @@ export const BrandIntroduction = () => {
               className="brand-intro-heading"
               start="top 85%"
             >
-              Where Trust Builds Wealth
+              Real estate opportunities, chosen with care.
             </SplitText>
           </div>
 

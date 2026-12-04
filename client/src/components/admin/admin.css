@@ -241,24 +241,43 @@
 .adm-offer:last-child { border-bottom: 0; }
 .adm-offer h3 { margin: 0; font-size: 15px; font-weight: 700; }
 .adm-offer p { margin: 4px 0 0; color: var(--stone); max-width: 62ch; }
+.adm-offer-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; flex: none; }
 .adm-offer-actions { display: flex; align-items: center; gap: 8px; }
 
-/* Drawer (create / edit offer) */
-.adm-drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(23, 27, 25, 0.45); display: flex; justify-content: flex-end; }
+/* Modal (create / edit offer) — centred, scrolls without a visible scrollbar */
+.adm-drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(23, 27, 25, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .adm-drawer {
-  width: min(560px, 100%); height: 100%; overflow-y: auto; background: var(--paper);
+  width: min(1400px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--paper);
+  border-radius: var(--radius); box-shadow: 0 24px 60px rgba(23, 27, 25, 0.25);
   padding: 28px 28px 0; display: flex; flex-direction: column; animation: admDrawerIn 0.25s ease-out;
+  scrollbar-width: none; /* Firefox */
 }
+.adm-drawer::-webkit-scrollbar { display: none; } /* Chrome, Safari, Edge */
+.adm-drawer > * { flex-shrink: 0; } /* let content overflow so the modal scrolls instead of squashing it */
 .adm-drawer h2 { margin: 0 0 22px; font-size: 20px; font-weight: 700; }
 .adm-drawer-foot { position: sticky; bottom: 0; margin: 24px -28px 0; padding: 16px 28px; background: var(--paper); border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; }
-@keyframes admDrawerIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes admDrawerIn { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* Popup preview — mirrors the website's offer popup */
-.adm-preview { border: 1px dashed #CFCBC2; border-radius: var(--radius); padding: 16px; background: var(--canvas); }
-.adm-preview-card { background: #171B19; color: #F6F4EF; border-radius: 10px; padding: 20px; }
-.adm-preview-card h4 { margin: 0; font-size: 17px; }
-.adm-preview-card p { margin: 6px 0 0; color: #C9C6BE; font-size: 13.5px; }
-.adm-preview-card span { display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 999px; background: var(--gold); color: #FFFFFF; font-size: 12.5px; font-weight: 700; }
+/* Big offer modal: form on the left, real-size preview on the right (stacked on smaller screens) */
+.adm-offer-layout { display: grid; gap: 28px; }
+@media (min-width: 1100px) {
+  .adm-offer-layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; }
+  .adm-offer-preview { position: sticky; top: 0; }
+}
+
+/* Segmented control (popup size) */
+.adm-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+.adm-seg-btn { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+.adm-seg-btn.is-on { background: var(--ink, #171B19); color: #fff; }
+.adm-seg-btn.is-on .adm-hint { color: #C9C6BE; }
+
+/* Popup preview — mirrors the website's offer popup at its real size (image up to 640px wide) */
+.adm-preview { border-radius: var(--radius); padding: 28px 16px; min-height: 360px; justify-content: center; background: #1b1d1c; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.adm-preview-media { position: relative; transition: width 0.25s ease; }
+.adm-preview-media img { display: block; width: 100%; border-radius: 6px; }
+.adm-preview-empty { aspect-ratio: 16 / 9; display: grid; place-items: center; border: 1px dashed #55574f; border-radius: 6px; color: #9C9F98; }
+.adm-preview-x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(17, 20, 18, 0.75); color: #fff; font-size: 18px; line-height: 1; }
+.adm-preview-cta { display: inline-block; padding: 11px 24px; border-radius: 999px; background: #A68C65; color: #111412; font-size: 13.5px; font-weight: 700; }
 
 /* ---------- Video ---------- */
 .adm-video-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }

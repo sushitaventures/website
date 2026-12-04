@@ -76,27 +76,29 @@ export const createOffer = async (req, res) => {
       imageUrl,
       ctaLabel,
       ctaUrl,
+      size,
       status,
       active,
       startDate,
       endDate
     } = req.body;
 
-    if (!title || !shortDescription) {
+    if (!imageUrl && !title) {
       return sendError(res, {
         statusCode: 400,
         code: 'VALIDATION_ERROR',
-        message: 'Title and short description are required fields.'
+        message: 'An offer image is required.'
       });
     }
 
     const offer = await Offer.create({
-      title: title.trim(),
-      shortDescription: shortDescription.trim(),
+      title: title ? title.trim() : '',
+      shortDescription: shortDescription ? shortDescription.trim() : '',
       fullDescription: fullDescription ? fullDescription.trim() : '',
       imageUrl: imageUrl ? imageUrl.trim() : '',
       ctaLabel: ctaLabel ? ctaLabel.trim() : '',
       ctaUrl: ctaUrl ? ctaUrl.trim() : '',
+      size: size || 'medium',
       status: status || 'draft',
       active: active !== undefined ? Boolean(active) : false,
       startDate: startDate ? new Date(startDate) : null,
@@ -124,7 +126,7 @@ export const updateOffer = async (req, res) => {
   try {
     const { id } = req.params;
     // Only editable offer fields — never let the request body set createdBy, _id, timestamps, etc.
-    const EDITABLE = ['title', 'shortDescription', 'fullDescription', 'imageUrl', 'ctaLabel', 'ctaUrl', 'status', 'active', 'startDate', 'endDate'];
+    const EDITABLE = ['title', 'shortDescription', 'fullDescription', 'imageUrl', 'ctaLabel', 'ctaUrl', 'size', 'status', 'active', 'startDate', 'endDate'];
     const updates = { updatedBy: req.adminUser.id };
     for (const key of EDITABLE) {
       if (req.body?.[key] !== undefined) updates[key] = req.body[key];

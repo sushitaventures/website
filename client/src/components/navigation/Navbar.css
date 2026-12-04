@@ -800,3 +800,15 @@
 .navbar-root.navbar-tone-dark .navbar-nav-link:hover,
 .navbar-root.navbar-tone-dark .navbar-nav-link.active { color: #A68C65; }
 
+
+/* Desktop nav links sit in a flat black pill — no border, shadow or glass effect.
+   Links stay light on every section so they read on the black. */
+.navbar-nav-list {
+  height: auto;
+  padding: 0.35rem clamp(1.6rem, 2.6vw, 2.6rem);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.45);
+}
+.navbar-root .navbar-nav-list .navbar-nav-link { color: rgba(246, 244, 239, 0.9); }
+.navbar-root .navbar-nav-list .navbar-nav-link:hover,
+.navbar-root .navbar-nav-list .navbar-nav-link.active { color: #A68C65; }

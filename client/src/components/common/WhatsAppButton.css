@@ -1,18 +1,52 @@
-.wa-float {
+/* Floating quick actions: Enquire Now + WhatsApp, tucked into the bottom-right corner.
+   Hidden over the hero (it has its own calls to action) and slide in once the visitor scrolls,
+   kept compact (WhatsApp is an icon) so they cover as little page text as possible. */
+.fab-stack {
   position: fixed;
   right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 1500; /* above navbar (1000), below mobile menu (2000) and contact modal (3000) */
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #25D366;
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+  z-index: 1500; /* above navbar (1000), below mobile menu (2000) and modals */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fab-stack.is-hidden { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
+
+/* WhatsApp: round icon button (label kept for screen readers via aria-label) */
+.fab.wa-float { width: 52px; padding: 0; justify-content: center; }
+.wa-float .fab-label { display: none; }
+.wa-float svg { width: 28px; height: 28px; }
+
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  font-family: var(--font-family-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.wa-float:hover, .wa-float:focus-visible { transform: scale(1.08); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45); }
-.wa-float:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (max-width: 600px) { .wa-float { width: 52px; height: 52px; } }
+.fab:hover, .fab:focus-visible { transform: translateY(-2px) scale(1.04); }
+.fab:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.fab-enquire { background: #A68C65; color: #111412; }
+.fab-enquire:hover, .fab-enquire:focus-visible { box-shadow: 0 12px 30px rgba(166, 140, 101, 0.55); }
+
+.wa-float { background: #25D366; color: #fff; }
+.wa-float:hover, .wa-float:focus-visible { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
+
+/* Phones/tablets: the bottom quick-action bar already has Enquire Now, so keep just
+   WhatsApp as a round button sitting above that bar. */
+@media (max-width: 900px) {
+  .fab-stack { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .fab-enquire { display: none; }
+  .fab.wa-float { width: 56px; }
+}

@@ -351,6 +351,7 @@
 .ab-modal {
   width: min(960px, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
+  margin: auto; /* global `* { margin: 0 }` reset kills the native dialog centering */
   padding: 0;
   border: 1px solid rgba(166, 140, 101, 0.55);
   border-radius: var(--radius-sm, 6px);
