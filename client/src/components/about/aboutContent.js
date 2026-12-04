@@ -3,17 +3,19 @@
  * Centralized, maintainable structure for founders, vision, mission, promise, values, and approach
  */
 
-// TODO: per-founder LinkedIn URLs — all four share Sunita's profile until the real ones arrive.
-const LINKEDIN_PLACEHOLDER = 'https://www.linkedin.com/in/sunita-attri-525624210';
-
+// bio: array of paragraphs. The card shows the first; "Read more" opens the rest in a popup.
+// linkedin: optional — the link is hidden when missing.
 export const FOUNDERS_DATA = [
   {
     id: '01',
     name: 'Sunita Attri',
     designation: 'Founder & Managing Director',
     rolesString: 'Entrepreneur | Motivational Speaker | Trainer | Career Counsellor',
-    bio: 'Sunita Attri is a visionary entrepreneur and the Managing Director of Sushita Ventures Private Limited, originally from Gurdaspur, Punjab. A former Government Lecturer, she left her government position in 2010 to pursue entrepreneurship and today leads the company towards becoming a globally recognised multi-service corporate group.',
-    linkedin: LINKEDIN_PLACEHOLDER,
+    bio: [
+      'Sunita Attri is a visionary entrepreneur and business leader from Gurdaspur, Punjab, with diverse professional experience across education, consultancy, training, career counselling and real estate. A former Government Lecturer, she made the bold decision in 2010 to pursue her entrepreneurial ambitions full-time, building her experience in professional consultancy, motivational speaking and financial counselling.',
+      'Her entrepreneurial journey expanded into real estate with the establishment of SS Landcraft, followed by the founding of Sushita Ventures Private Limited. Today, as its Founder and Managing Director, she is focused on building a diversified corporate organisation encompassing real estate consultancy, investment solutions, construction and professional services.'
+    ],
+    linkedin: 'https://www.linkedin.com/in/sunita-attri-525624210',
     image: '/images/founders/sunita-attri.jpg',
     imageAlt: 'Sunita Attri - Founder & Managing Director, Sushita Ventures'
   },
@@ -22,8 +24,12 @@ export const FOUNDERS_DATA = [
     name: 'Er. Sushil Attri',
     designation: 'Director & Co-Founder',
     rolesString: 'Engineer | Entrepreneur | Motivational Speaker | Business Strategist',
-    bio: 'Er. Sushil Attri is a Director of Sushita Ventures Private Limited, contributing to the company’s leadership and its vision of building a diversified multi-service corporate group across real estate, investment, construction and professional services, with a presence across India and international markets.',
-    linkedin: LINKEDIN_PLACEHOLDER,
+    bio: [
+      'Er. Sushil Attri is an accomplished entrepreneur, business professional and motivational speaker originally from Gurdaspur, Punjab. With an educational background in Engineering and ETT, his professional journey spans engineering, private and government employment, entrepreneurship, motivational speaking, business development and real estate.',
+      'He began his career as a Site Engineer at Beant College of Engineering and Technology, gaining practical industry experience before exploring opportunities beyond conventional employment.',
+      'Driven by an entrepreneurial mindset, he started parallel business ventures while working and gradually developed expertise in networking, relationship building, public speaking and business development.'
+    ],
+    linkedin: 'https://www.linkedin.com/in/sushil-attri-57a808174',
     image: '/images/founders/sushil-attri.jpg',
     imageAlt: 'Er. Sushil Attri - Director & Co-Founder, Sushita Ventures'
   },
@@ -31,8 +37,7 @@ export const FOUNDERS_DATA = [
     id: '03',
     name: 'CO-Surjit Attri, PMG',
     designation: 'Director of Business Development',
-    bio: 'Surjit Attri (Sr Commandant/SSP, MHA Govt of India), is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.',
-    linkedin: LINKEDIN_PLACEHOLDER,
+    bio: ['Surjit Attri (Sr Commandant/SSP, MHA Govt of India), is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.'],
     image: '/images/founders/surjit-atri.jpg',
     imageAlt: 'CO-Surjit Attri, PMG - Director of Business Development, Sushita Ventures'
   },
@@ -40,8 +45,7 @@ export const FOUNDERS_DATA = [
     id: '04',
     name: 'Adv. Surinder Mour',
     designation: 'Director Legal',
-    bio: 'Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Private Limited',
-    linkedin: LINKEDIN_PLACEHOLDER,
+    bio: ['Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Private Limited.'],
     image: '/images/founders/surinder-mour.jpg',
     imageAlt: 'Advocate Surinder Mour - Director Legal, Sushita Ventures'
   }

@@ -13,7 +13,11 @@ export const SITE = {
   email: 'contact@sushitaventures.com',
   // Fill these in: they feed the Organization JSON-LD (telephone, sameAs)
   telephone: '+91-9988529555',
-  sameAs: [], // full profile URLs: LinkedIn company page, Instagram, Facebook, Google Business…
+  sameAs: [
+    'https://www.instagram.com/sushitaventures/',
+    'https://www.facebook.com/SushitaVentures/',
+    'https://www.youtube.com/@SushitaVentures'
+  ],
   logo: '/images/branding/logo.png',
   ogImage: '/images/home/hero-1.jpg',
   locale: 'en_IN',

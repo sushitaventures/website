@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useGSAP } from '@gsap/react';
@@ -42,8 +42,50 @@ const Heading = ({ children, tag = 'h2', className = 'ab-h2' }) => (
   </SplitText>
 );
 
+
+const LinkedInIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+);
+
+// Full founder bio: photo left, text right. Native <dialog> gives Esc, focus trap and backdrop.
+const FounderModal = ({ founder, onClose }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (founder) ref.current?.showModal();
+  }, [founder]);
+  return (
+    <dialog
+      ref={ref}
+      className="ab-modal"
+      aria-labelledby="ab-modal-name"
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && ref.current.close()}
+    >
+      {founder && (
+        <div className="ab-modal-body">
+          <img className="ab-modal-photo" src={founder.image} alt={founder.imageAlt} />
+          <div className="ab-modal-text">
+            <h3 id="ab-modal-name" className="ab-founder-name">{founder.name}</h3>
+            <p className="ab-founder-title">{founder.designation}</p>
+            {founder.rolesString && <p className="ab-founder-roles">{founder.rolesString}</p>}
+            {founder.bio.map((para) => <p key={para.slice(0, 24)} className="ab-founder-bio">{para}</p>)}
+            {founder.linkedin && (
+              <a className="ab-founder-linkedin" href={founder.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${founder.name} on LinkedIn`}>
+                <LinkedInIcon />
+                LinkedIn
+              </a>
+            )}
+          </div>
+          <button type="button" className="ab-modal-close" aria-label="Close" onClick={() => ref.current.close()}>×</button>
+        </div>
+      )}
+    </dialog>
+  );
+};
+
 export const AboutUs = () => {
   const rootRef = useRef(null);
+  const [active, setActive] = useState(null);
 
   useGSAP(
     () => {
@@ -63,8 +105,8 @@ export const AboutUs = () => {
           scrollTrigger: { trigger: '.ab-hero', start: 'center center', end: 'bottom top', scrub: true }
         });
 
-        // Founder portraits: gentle inner parallax
-        gsap.utils.toArray('.ab-founder-photo img').forEach((img) => {
+        // Founder portraits: gentle inner parallax (desktop only — on phones it crops heads)
+        if (window.matchMedia('(min-width: 901px)').matches) gsap.utils.toArray('.ab-founder-photo img').forEach((img) => {
           gsap.fromTo(
             img,
             { yPercent: -6 },
@@ -141,11 +183,18 @@ export const AboutUs = () => {
                     <motion.h3 className="ab-founder-name" variants={staggerItem}>{f.name}</motion.h3>
                     <motion.p className="ab-founder-title" variants={staggerItem}>{f.designation}</motion.p>
                     {f.rolesString && <motion.p className="ab-founder-roles" variants={staggerItem}>{f.rolesString}</motion.p>}
-                    {f.bio && <motion.p className="ab-founder-bio" variants={staggerItem}>{f.bio}</motion.p>}
-                    <motion.a className="ab-founder-linkedin" variants={staggerItem} href={f.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on LinkedIn`}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
-                      LinkedIn
-                    </motion.a>
+                    <motion.p className="ab-founder-bio" variants={staggerItem}>{f.bio[0]}</motion.p>
+                    {f.bio.length > 1 && (
+                      <motion.button type="button" className="ab-founder-more" variants={staggerItem} onClick={() => setActive(f)}>
+                        Read more <span aria-hidden="true">→</span>
+                      </motion.button>
+                    )}
+                    {f.linkedin && (
+                      <motion.a className="ab-founder-linkedin" variants={staggerItem} href={f.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on LinkedIn`}>
+                        <LinkedInIcon />
+                        LinkedIn
+                      </motion.a>
+                    )}
                   </div>
                 </Reveal>
               );
@@ -153,6 +202,8 @@ export const AboutUs = () => {
           </div>
         </div>
       </section>
+
+      <FounderModal founder={active} onClose={() => setActive(null)} />
 
       {/* 4. Vision & Promise */}
       <section className="ab-section ab-light" aria-label="Vision and Promise">

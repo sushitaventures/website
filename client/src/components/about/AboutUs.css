@@ -190,7 +190,13 @@
   height: 112%; /* extra height for the scroll parallax */
   margin-top: -6%;
   object-fit: cover;
+  object-position: top;
   display: block;
+}
+
+/* Phones/tablets: no parallax, so show the whole portrait without the extra-height crop */
+@media (max-width: 900px) {
+  .ab-founder-photo img { height: 100%; margin-top: 0; }
 }
 
 .ab-founder-name {
@@ -320,4 +326,73 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ab-scroll-cue::after { animation: none; }
+}
+
+/* Founder "Read more" + full-bio popup */
+.ab-founder-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-right: 1.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #F6F4EF;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.ab-founder-more:hover, .ab-founder-more:focus-visible { color: var(--ab-gold); }
+
+.ab-modal {
+  width: min(960px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid rgba(166, 140, 101, 0.55);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--ab-dark);
+  color: #F6F4EF;
+  overflow: auto;
+}
+.ab-modal::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+
+.ab-modal-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.ab-modal-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 50dvh;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.ab-modal-text { padding: clamp(1.5rem, 3vw, 2.5rem); }
+
+.ab-modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 20, 18, 0.7);
+  color: #F6F4EF;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ab-modal-close:hover, .ab-modal-close:focus-visible { color: var(--ab-gold); }
+
+@media (min-width: 761px) {
+  .ab-modal-body { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .ab-modal-photo { height: 100%; max-height: none; aspect-ratio: auto; }
+  .ab-modal-text { max-height: calc(100dvh - 2rem); overflow-y: auto; }
 }
