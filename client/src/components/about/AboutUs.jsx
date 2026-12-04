@@ -47,6 +47,9 @@ const LinkedInIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
 );
 
+// Bio text: **text** renders bold.
+const withBold = (s) => s.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
+
 // Full founder bio: photo left, text right. Native <dialog> gives Esc, focus trap and backdrop.
 const FounderModal = ({ founder, onClose }) => {
   const ref = useRef(null);
@@ -69,7 +72,7 @@ const FounderModal = ({ founder, onClose }) => {
             <h3 id="ab-modal-name" className="ab-founder-name">{founder.name}</h3>
             <p className="ab-founder-title">{founder.designation}</p>
             {founder.rolesString && <p className="ab-founder-roles">{founder.rolesString}</p>}
-            {founder.bio.map((para) => <p key={para.slice(0, 24)} className="ab-founder-bio">{para}</p>)}
+            {founder.bio.map((para) => <p key={para.slice(0, 24)} className="ab-founder-bio">{withBold(para)}</p>)}
             {founder.linkedin && (
               <a className="ab-founder-linkedin" href={founder.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${founder.name} on LinkedIn`}>
                 <LinkedInIcon />
