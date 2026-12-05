@@ -198,6 +198,7 @@
 @media (max-width: 900px) {
   .ab-founder-photo img { height: 100%; margin-top: 0; }
 }
+.ab-founder-photo img.no-parallax { height: 100%; margin-top: 0; }
 
 .ab-founder-name {
   font-family: var(--font-family-serif);

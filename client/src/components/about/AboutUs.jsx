@@ -110,7 +110,7 @@ export const AboutUs = () => {
         });
 
         // Founder portraits: gentle inner parallax (desktop only — on phones it crops heads)
-        if (window.matchMedia('(min-width: 901px)').matches) gsap.utils.toArray('.ab-founder-photo img').forEach((img) => {
+        if (window.matchMedia('(min-width: 901px)').matches) gsap.utils.toArray('.ab-founder-photo img:not(.no-parallax)').forEach((img) => {
           gsap.fromTo(
             img,
             { yPercent: -6 },
@@ -181,7 +181,7 @@ export const AboutUs = () => {
               return (
                 <Reveal as="article" key={f.id} className="ab-founder" variants={staggerContainer(0.1, 0)}>
                   <motion.div className="ab-founder-photo" variants={imageReveal}>
-                    <img src={f.image} alt={f.imageAlt} loading="lazy" />
+                    <img src={f.image} alt={f.imageAlt} loading="lazy" className={f.noParallax ? 'no-parallax' : undefined} />
                   </motion.div>
                   <div>
                     <motion.h3 className="ab-founder-name" variants={staggerItem}>{f.name}</motion.h3>

@@ -25,7 +25,7 @@ const outPath = (img, suffix) => path.join(pub, `${img.id}${suffix}`);
 const webPath = (img, suffix) => `/images/${img.id}${suffix}`;
 
 // sharp keeps only the last resize() in a pipeline, so each output gets its own crop
-const crop = (source, w, h) => sharp(source).rotate().resize(w, h, { fit: 'cover', position: sharp.strategy.attention });
+const crop = (source, w, h) => sharp(source).rotate().resize(w, h, { fit: 'cover', position: 'centre' });
 
 const writeAll = async (img, source) => {
   for (const suffix of img.outputs) {
