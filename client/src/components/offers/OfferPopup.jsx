@@ -15,6 +15,7 @@ const writeSeen = (key) => { try { localStorage.setItem(SEEN_KEY, key); } catch 
 export const OfferPopup = () => {
   const [offer, setOffer] = useState(null);
   const [isDismissed, setIsDismissed] = useState(false);
+  const [ratio, setRatio] = useState(1); // image width / height, read on load so the popup takes the image's shape
 
   // Fetch the active offer and show it straight away, unless this visitor already closed it
   useEffect(() => {
@@ -48,7 +49,13 @@ export const OfferPopup = () => {
             <div className="offer-media">
               {offer.imageUrl ? (
                 <Link to="/contact" onClick={handleDismiss}>
-                  <img className="offer-image" src={offer.imageUrl} alt={offer.title || 'Current offer from Sushita Ventures'} />
+                  <img
+                    className="offer-image"
+                    src={offer.imageUrl}
+                    alt={offer.title || 'Current offer from Sushita Ventures'}
+                    style={{ '--ar': ratio }}
+                    onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+                  />
                 </Link>
               ) : (
                 <div className="offer-text">

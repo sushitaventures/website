@@ -124,7 +124,7 @@
 
 .brand-intro-image-frame {
   width: 100%;
-  height: clamp(260px, 65vw, 420px);
+  aspect-ratio: 16 / 9; /* YouTube's shape, so the brand film fits without heavy cropping */
   overflow: hidden;
   position: relative;
   border-radius: var(--radius-sm, 6px);
@@ -316,7 +316,9 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: clamp(2.5rem, 6vw, 6.5rem);
   }
+  /* Stay 16:9 but never taller than the screen: narrow the frame instead */
   .brand-intro-image-frame {
-    height: clamp(300px, 70vh, 620px);
+    width: min(100%, calc((100vh - 6rem) * 16 / 9));
+    margin-inline: auto;
   }
 }

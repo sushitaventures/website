@@ -1,5 +1,6 @@
 /* Offer popup: just the uploaded image, a close ✕ on its top-right corner and a centred button.
-   Width is chosen per offer in the admin panel: small 480px, medium 640px (default), large 860px. */
+   Size is chosen per offer in the admin panel: small 480px, medium 640px (default), large 860px —
+   the image's longest side, so landscape, square and portrait images all keep their own shape. */
 .offer-modal-overlay {
   position: fixed;
   inset: 0;
@@ -13,29 +14,31 @@
 }
 
 .offer-card {
-  width: min(640px, 100%);
+  --box: 640px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
 }
 
-.offer-size-small { width: min(480px, 100%); }
-.offer-size-large { width: min(860px, 100%); }
+.offer-size-small { --box: 480px; }
+.offer-size-large { --box: 860px; }
 
-.offer-media { position: relative; width: 100%; }
+/* Shrink-wraps the image so the ✕ sits on the image's own corner */
+.offer-media { position: relative; max-width: 100%; }
 
 .offer-image {
   display: block;
-  width: 100%;
-  max-height: calc(100dvh - 8rem); /* leaves room for the button */
-  object-fit: contain;
+  /* Widest that fits: the size box, the screen width, and the height limit (box or screen minus button room) × aspect ratio */
+  width: min(var(--box), calc(100vw - 2rem), min(var(--box), calc(100dvh - 8rem)) * var(--ar, 1));
+  height: auto;
   border-radius: var(--radius-sm, 6px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 /* Fallback for older text-only offers */
-.offer-text { background: #121418; border-radius: var(--radius-sm, 6px); padding: 2rem 3rem 2rem 1.75rem; }
+.offer-text { width: min(var(--box), calc(100vw - 2rem)); background: #121418; border-radius: var(--radius-sm, 6px); padding: 2rem 3rem 2rem 1.75rem; }
 .offer-title { font-family: var(--font-family-serif); font-size: 1.3rem; color: #F6F4EF; margin: 0 0 0.6rem; font-weight: 500; }
 .offer-description { font-size: 0.9rem; color: #C9C6BE; line-height: 1.55; margin: 0; }
 
