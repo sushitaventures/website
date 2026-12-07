@@ -122,7 +122,7 @@ export const ServicesScrollGrid = () => {
         {SERVICES.map((s) => (
           <Link
             key={s.slug}
-            to={`/services/${s.slug}`}
+            to={`/services/${s.slug}/`}
             className={`ssg-card ssg-card--${s.area === "center" ? "center" : "side"} ssg-${s.area}`}
           >
             {afterLoad && (

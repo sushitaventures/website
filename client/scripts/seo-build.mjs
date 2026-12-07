@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
-import { SITE, SERVICES, PUBLIC_ROUTES, getRouteSeo } from '../src/seo/seoData.js';
+import { SITE, SERVICES, PUBLIC_ROUTES, getRouteSeo, withSlash, pageUrl } from '../src/seo/seoData.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -26,6 +26,7 @@ const esc = (v = '') =>
 // JSON inside <script>: neutralise "</script>" and HTML comment openers
 const safeJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 const abs = (p) => new URL(p, SITE_URL).href;
+const page = (p) => pageUrl(SITE_URL, p); // trailing-slash page URL
 const A = SITE.address;
 const ADDRESS = `${A.streetAddress}, ${A.addressLocality}, ${A.addressRegion} ${A.postalCode}`;
 
@@ -58,7 +59,7 @@ if (!/<!-- seo:start[\s\S]*?<!-- seo:end -->/.test(template)) {
 }
 
 const headFor = (seo) => {
-  const url = abs(seo.path);
+  const url = page(seo.path);
   const image = abs(seo.image || SITE.ogImage);
   return [
     `<title>${esc(seo.title)}</title>`,
@@ -90,7 +91,7 @@ const navLinks = () =>
     ['/terms-and-conditions', 'Terms & Conditions'],
     ...SERVICES.map((s) => [`/services/${s.slug}`, s.title])
   ]
-    .map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`)
+    .map(([href, label]) => `<li><a href="${withSlash(href)}">${esc(label)}</a></li>`)
     .join('')}</ul></nav>`;
 
 const bodyFor = (seo) => {
@@ -99,7 +100,7 @@ const bodyFor = (seo) => {
   if (seo.path === '/') {
     parts.push(
       '<h2>Our services</h2><ul>' +
-        SERVICES.map((s) => `<li><a href="/services/${s.slug}">${esc(s.title)}</a> — ${esc(s.tagline)}</li>`).join('') +
+        SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a> — ${esc(s.tagline)}</li>`).join('') +
         '</ul>'
     );
   }
@@ -135,7 +136,7 @@ const bodyFor = (seo) => {
 // Markdown twin of each page, served for `Accept: text/markdown` (see public/.htaccess)
 const mdFor = (seo) => {
   const out = [`# ${seo.h1}`, ...seo.summary];
-  if (seo.path === '/') out.push('## Our services', SERVICES.map((s) => `- [${s.title}](${abs(`/services/${s.slug}`)}): ${s.tagline}`).join('\n'));
+  if (seo.path === '/') out.push('## Our services', SERVICES.map((s) => `- [${s.title}](${page(`/services/${s.slug}`)}): ${s.tagline}`).join('\n'));
   if (seo.service) {
     const s = seo.service;
     out.push(
@@ -145,7 +146,7 @@ const mdFor = (seo) => {
     );
   }
   if (seo.faqs) out.push('## Frequently asked questions', ...seo.faqs.map(({ q, a }) => `### ${q}\n\n${a}`));
-  out.push(`---\n\n${SITE.legalName}, ${ADDRESS}. Email: ${SITE.email}${SITE.telephone ? `. Phone: ${SITE.telephone}` : ''}. Canonical: ${abs(seo.path)}`);
+  out.push(`---\n\n${SITE.legalName}, ${ADDRESS}. Email: ${SITE.email}${SITE.telephone ? `. Phone: ${SITE.telephone}` : ''}. Canonical: ${page(seo.path)}`);
   return out.join('\n\n') + '\n';
 };
 
@@ -173,7 +174,7 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PUBLIC_ROUTES.map(
-  (r) => `  <url><loc>${abs(r)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${priority(r)}</priority></url>`
+  (r) => `  <url><loc>${page(r)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${priority(r)}</priority></url>`
 ).join('\n')}
 </urlset>
 `
@@ -251,11 +252,11 @@ fs.writeFileSync(
 ${SITE.legalName} — "${SITE.tagline}" Office: ${ADDRESS}, India. Email: ${SITE.email}.
 
 ## Services
-${SERVICES.map((s) => `- [${s.title}](${abs(`/services/${s.slug}`)}): ${s.tagline}`).join('\n')}
+${SERVICES.map((s) => `- [${s.title}](${page(`/services/${s.slug}`)}): ${s.tagline}`).join('\n')}
 
 ## Company
-- [About ${SITE.name}](${abs('/about')}): founders, vision, promise and values
-- [Contact](${abs('/contact')}): enquiry form, office address and email
+- [About ${SITE.name}](${page('/about')}): founders, vision, promise and values
+- [Contact](${page('/contact')}): enquiry form, office address and email
 
 ## Frequently asked questions
 ${home.faqs.map(({ q, a }) => `- **${q}** ${a}`).join('\n')}

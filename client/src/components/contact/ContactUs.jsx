@@ -11,6 +11,7 @@ import {
   defaultViewport,
 } from "../../utils/motionVariants.js";
 import { enquiryApi } from "../../services/enquiryApi.js";
+import { BASE_URL } from "../../services/apiClient.js";
 import "./ContactUs.css";
 
 const LOOKING_FOR_OPTIONS = [
@@ -39,6 +40,19 @@ export const ContactUs = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
   const [statusMessage, setStatusMessage] = useState("");
+
+  // Back from the no-JS form fallback (server redirects to ?enquiry=sent|error): show the outcome once
+  useEffect(() => {
+    const result = new URLSearchParams(window.location.search).get("enquiry");
+    if (!result) return;
+    setSubmitStatus(result === "sent" ? "success" : "error");
+    setStatusMessage(
+      result === "sent"
+        ? "Thank you for reaching out to Sushita Ventures. We've received your enquiry and our team will connect with you shortly."
+        : "Unable to submit your enquiry at this time. Please check your details and try again, or email contact@sushitaventures.com.",
+    );
+    window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+  }, []);
 
   // Thank-you popup closes itself after 5 seconds (or on Esc / backdrop / ×)
   useEffect(() => {
@@ -240,6 +254,9 @@ export const ContactUs = () => {
             )}
 
             <form
+              id="enquiry-form"
+              method="post"
+              action={`${BASE_URL}/public/enquiries`}
               onSubmit={handleSubmit}
               noValidate
               className="enquiry-form-grid"

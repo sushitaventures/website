@@ -62,7 +62,7 @@ export const createMcpServer = () => {
         SERVICES.map(({ title, slug, tagline, overview }) => ({
           title,
           description: `${tagline} ${overview}`,
-          url: `${env.SITE_URL}/services/${slug}`
+          url: `${env.SITE_URL}/services/${slug}/`
         }))
       )
   );

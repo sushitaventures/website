@@ -80,7 +80,7 @@ export const ContactCTA = () => {
 
           <div className="contact-cta-action-block">
             <Link
-              to="/contact"
+              to="/contact/"
               className="contact-cta-btn"
               aria-label="Start a conversation with Sushita Ventures"
             >

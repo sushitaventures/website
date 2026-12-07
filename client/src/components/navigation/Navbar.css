@@ -17,20 +17,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   Initial State: Transparent Over Hero (~94px)
+   Header height is fixed (84px) — same before and after scrolling, so the bar never jumps
    -------------------------------------------------------------------------- */
 .navbar-transparent {
   background-color: transparent;
-  height: 104px;
+  height: 84px;
   border-bottom: 1px solid transparent;
 }
 
 /* --------------------------------------------------------------------------
-   Scrolled State: frosted bar (~78px) so links stay legible over any section.
+   Scrolled State: same 84px height; frosted bar so links stay legible over any section.
    Text colours come from the per-theme .navbar-scrolled rules further down.
    -------------------------------------------------------------------------- */
 .navbar-scrolled {
-  height: 92px;
+  height: 84px;
   background-color: transparent;
   border-bottom: 1px solid transparent;
 }
@@ -59,9 +59,9 @@
 
 .navbar-brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* emblem left, "Sushita / Ventures" to its right */
   align-items: center;
-  gap: 0;
+  gap: 0.6rem;
   text-decoration: none;
   transition: opacity 0.25s ease;
 }
@@ -98,7 +98,7 @@
 .navbar-brand-lockup {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   line-height: 1;
 }
 
@@ -567,6 +567,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* iOS Safari: 100vh runs under the address bar */
   background-color: #F6F4EF;
   z-index: 2000;
   opacity: 0;
@@ -586,6 +587,8 @@
 .navbar-mobile-overlay.open {
   opacity: 1;
   visibility: visible;
+  /* Visible at once on open so focus can move inside; the base rule keeps the fade on close */
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, visibility 0s;
   transform: translateY(0);
 }
 
@@ -812,3 +815,67 @@
 .navbar-root .navbar-nav-list .navbar-nav-link { color: rgba(246, 244, 239, 0.9); }
 .navbar-root .navbar-nav-list .navbar-nav-link:hover,
 .navbar-root .navbar-nav-list .navbar-nav-link.active { color: #A68C65; }
+
+/* Over light/beige sections the 45% pill blends to mid-grey (links 3.6:1, gold active 1.2:1).
+   Near-opaque pill + lighter gold: links 12.6:1, active/hover 6.0:1 (WCAG AA). */
+.navbar-root.navbar-tone-light .navbar-nav-list {
+  background: rgba(17, 20, 18, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.navbar-root.navbar-tone-light .navbar-nav-list .navbar-nav-link:hover,
+.navbar-root.navbar-tone-light .navbar-nav-list .navbar-nav-link.active { color: #C2A77D; }
+.navbar-root.navbar-tone-light .navbar-nav-link::after { background-color: #C2A77D; }
+
+/* Skip link — hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3000;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  background: #111412;
+  color: #F6F4EF;
+  font-family: var(--font-family-sans);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid #C2A77D; outline-offset: 2px; }
+
+/* Visible keyboard focus across the header */
+.navbar-root a:focus-visible,
+.navbar-root button:focus-visible {
+  outline: 2px solid #C2A77D;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Desktop enquiry button (mobile has the bottom action bar instead) */
+.navbar-enquire-btn { display: none; }
+@media (min-width: 961px) {
+  .navbar-enquire-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    background: #C2A77D;
+    color: #111412;
+    border: 1px solid rgba(246, 244, 239, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    font-family: var(--font-family-sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .navbar-enquire-btn:hover { background: #D4BC94; transform: translateY(-1px); }
+}
+
+/* Logo text over photos / dark sections: soft shadow keeps it legible on busy or bright images */
+.navbar-root.navbar-tone-dark .navbar-brand-title,
+.navbar-root.navbar-tone-dark .navbar-brand-subtitle { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); }

@@ -74,6 +74,20 @@
   max-width: 760px;
 }
 
+.faq-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin: -0.5rem 0 1.25rem;
+  font-family: var(--font-family-sans);
+  font-size: 0.9rem;
+  color: #A68C65;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.faq-cta:hover, .faq-cta:focus-visible { color: inherit; }
+
 .faq-item[open] .faq-a { animation: faq-in 0.45s ease both; }
 
 @keyframes faq-in {

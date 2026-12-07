@@ -283,7 +283,7 @@ export const AboutUs = () => {
           <Reveal className="ab-tiles" variants={staggerContainer(0.07, 0.1)}>
             {EXPERTISE_TILES.map((t) => (
               <motion.div key={t.slug} variants={staggerItem}>
-                <Link to={`/services/${t.slug}`} className="ab-tile">
+                <Link to={`/services/${t.slug}/`} className="ab-tile">
                   {t.title} <span aria-hidden="true">→</span>
                 </Link>
               </motion.div>

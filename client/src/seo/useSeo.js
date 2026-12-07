@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SITE, getRouteSeo } from './seoData.js';
+import { SITE, getRouteSeo, pageUrl } from './seoData.js';
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || SITE.defaultUrl).replace(/\/$/, '');
 
@@ -34,7 +34,7 @@ export const useSeo = (path, opts = {}) => {
     const seo = getRouteSeo(path, SITE_URL);
     const title = titleOverride || seo?.title || SITE.name;
     const description = seo?.description || SITE.tagline;
-    const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+    const url = pageUrl(SITE_URL, path);
     const image = new URL(seo?.image || SITE.ogImage, SITE_URL).href;
 
     document.title = title;

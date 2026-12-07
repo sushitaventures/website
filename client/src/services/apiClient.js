@@ -3,7 +3,7 @@
  * Automatically prepends VITE_API_BASE_URL (defaults to /api/v1)
  */
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
 class ApiClientError extends Error {
   constructor(message, statusCode, code, details) {

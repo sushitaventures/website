@@ -35,6 +35,9 @@ export const SITE = {
 // Canonical service list (the data map also contains legacy alias keys)
 export const SERVICES = [...new Map(Object.values(SERVICE_DETAILS_MAP).map((s) => [s.slug, s])).values()];
 
+/** Visible-only link under FAQ answers that point to the form (not part of JSON-LD). */
+const ENQUIRY_CTA = { to: '/contact/#enquiry-form', label: 'Open the enquiry form' };
+
 export const HOME_FAQS = [
   {
     q: 'What does Sushita Ventures do?',
@@ -50,7 +53,8 @@ export const HOME_FAQS = [
   },
   {
     q: 'How do I contact Sushita Ventures about a property requirement?',
-    a: 'Submit the enquiry form on the Contact page with your name, phone number, email, city and the type of property you are looking for, or email contact@sushitaventures.com. The team will get back to you shortly.'
+    a: 'Submit the enquiry form on the Contact page with your name, phone number, email, city and the type of property you are looking for, or email contact@sushitaventures.com. The team will get back to you shortly.',
+    cta: ENQUIRY_CTA
   },
   {
     q: 'Who founded Sushita Ventures?',
@@ -68,11 +72,17 @@ export const serviceFaqs = (s) => [
   },
   {
     q: `How can I enquire about ${s.title}?`,
-    a: `Use the enquiry form on the Sushita Ventures Contact page and choose the property type you are interested in, or email ${SITE.email}.`
+    a: `Use the enquiry form on the Sushita Ventures Contact page and choose the property type you are interested in, or email ${SITE.email}.`,
+    cta: ENQUIRY_CTA
   }
 ];
 
 const abs = (siteUrl, path) => new URL(path, siteUrl).href;
+
+/** Public pages live at trailing-slash URLs ("/about/"); files ("/logo.png") and anchors ("/#x") are left alone. */
+export const withSlash = (path) => (path.endsWith('/') || /[.#?]/.test(path.split('/').pop()) ? path : `${path}/`);
+/** Absolute URL of a page — use for canonicals, og:url, sitemap and JSON-LD page links. */
+export const pageUrl = (siteUrl, path) => abs(siteUrl, withSlash(path));
 
 /** Organization / LocalBusiness entity, referenced by every page via @id. */
 export const organizationLd = (siteUrl) => ({
@@ -97,7 +107,7 @@ export const organizationLd = (siteUrl) => ({
     name: 'Real estate services',
     itemListElement: SERVICES.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, url: abs(siteUrl, `/services/${s.slug}`) }
+      itemOffered: { '@type': 'Service', name: s.title, url: pageUrl(siteUrl, `/services/${s.slug}`) }
     }))
   }
 });
@@ -109,7 +119,7 @@ const faqLd = (faqs) => ({
 
 const breadcrumbLd = (siteUrl, trail) => ({
   '@type': 'BreadcrumbList',
-  itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(siteUrl, path) }))
+  itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(siteUrl, path) }))
 });
 
 /**
@@ -128,8 +138,8 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
   };
   const page = (extra) => ({
     '@type': 'WebPage',
-    '@id': `${abs(siteUrl, path)}#webpage`,
-    url: abs(siteUrl, path),
+    '@id': `${pageUrl(siteUrl, path)}#webpage`,
+    url: pageUrl(siteUrl, path),
     isPartOf: { '@id': website['@id'] },
     about: { '@id': org['@id'] },
     inLanguage: 'en-IN',
@@ -227,14 +237,14 @@ export const getRouteSeo = (path, siteUrl = SITE.defaultUrl) => {
         page({ name: service.title }),
         {
           '@type': 'Service',
-          '@id': `${abs(siteUrl, path)}#service`,
+          '@id': `${pageUrl(siteUrl, path)}#service`,
           name: service.title,
           serviceType: service.title,
           description: service.overview,
           provider: { '@id': org['@id'] },
           areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
           image: abs(siteUrl, service.heroImage),
-          url: abs(siteUrl, path)
+          url: pageUrl(siteUrl, path)
         },
         breadcrumbLd(siteUrl, [['Home', '/'], ['Services', '/#services-section'], [service.title, path]]),
         faqLd(faqs)

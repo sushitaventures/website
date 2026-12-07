@@ -181,7 +181,7 @@ const ServiceContent = ({ service, slug }) => {
             Whether assessing acquisition viability, seeking commercial spaces, or evaluating a strategic portfolio move, connect with Sushita Ventures for confidential, senior-level advisory.
           </Reveal>
           <Reveal>
-            <Link to="/contact" className="sd-btn">
+            <Link to="/contact/" className="sd-btn">
               Connect with an Advisor
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -194,14 +194,14 @@ const ServiceContent = ({ service, slug }) => {
       {/* 6. Next service + all services */}
       <nav className="sd-section sd-light sd-next" aria-label="Other Specialist Services">
         <div className="sd-wrap">
-          <Link to={`/services/${next.slug}`} className="sd-next-link">
+          <Link to={`/services/${next.slug}/`} className="sd-next-link">
             <span className="sd-next-label">Next:</span> {next.title} <span className="sd-next-arrow" aria-hidden="true">→</span>
           </Link>
           <Reveal as="ul" className="sd-pills" variants={staggerContainer(0.05, 0.05)}>
             {SLUGS.map((s) => (
               <motion.li key={s} variants={staggerItem}>
                 <Link
-                  to={`/services/${s}`}
+                  to={`/services/${s}/`}
                   className={`sd-pill${s === slug ? ' is-active' : ''}`}
                   aria-current={s === slug ? 'page' : undefined}
                 >

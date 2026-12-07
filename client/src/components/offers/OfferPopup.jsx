@@ -48,7 +48,7 @@ export const OfferPopup = () => {
           <div data-lenis-prevent className={`offer-card offer-size-${offer.size || 'medium'}`}>
             <div className="offer-media">
               {offer.imageUrl ? (
-                <Link to="/contact" onClick={handleDismiss}>
+                <Link to="/contact/" onClick={handleDismiss}>
                   <img
                     className="offer-image"
                     src={offer.imageUrl}
@@ -70,7 +70,7 @@ export const OfferPopup = () => {
               </button>
             </div>
 
-            <Link to="/contact" className="offer-cta" onClick={handleDismiss}>
+            <Link to="/contact/" className="offer-cta" onClick={handleDismiss}>
               {offer.ctaLabel || 'Enquire now'}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />

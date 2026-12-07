@@ -191,7 +191,7 @@ export const PremiumFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="ft-link">
+                <Link to="/about/" className="ft-link">
                   About Us
                 </Link>
               </li>
@@ -201,7 +201,7 @@ export const PremiumFooter = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="ft-link">
+                <Link to="/contact/" className="ft-link">
                   Contact
                 </Link>
               </li>
@@ -214,7 +214,7 @@ export const PremiumFooter = () => {
             <ul className="ft-list">
               {FOOTER_EXPERTISE_LINKS.map((item) => (
                 <li key={item.slug}>
-                  <Link to={`/services/${item.slug}`} className="ft-link">
+                  <Link to={`/services/${item.slug}/`} className="ft-link">
                     {item.title}
                   </Link>
                 </li>
@@ -288,9 +288,9 @@ export const PremiumFooter = () => {
             reserved.
           </p>
           <p className="ft-legal">
-            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/privacy-policy/">Privacy Policy</Link>
             <span aria-hidden="true">·</span>
-            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link to="/terms-and-conditions/">Terms &amp; Conditions</Link>
           </p>
           <p className="ft-credit">
             Designed &amp; maintained by{' '}

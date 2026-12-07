@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { SplitText } from './SplitText.jsx';
 import { staggerContainer, staggerItem, defaultViewport } from '../../utils/motionVariants.js';
 import './FaqSection.css';
@@ -21,13 +22,14 @@ export const FaqSection = ({ faqs, heading = 'Frequently Asked Questions', tone 
         viewport={defaultViewport}
         variants={staggerContainer(0.08, 0.1)}
       >
-        {faqs.map(({ q, a }) => (
+        {faqs.map(({ q, a, cta }) => (
           <motion.details key={q} className="faq-item" variants={staggerItem}>
             <summary className="faq-q">
               <h3>{q}</h3>
               <span className="faq-icon" aria-hidden="true" />
             </summary>
             <p className="faq-a">{a}</p>
+            {cta && <Link to={cta.to} className="faq-cta">{cta.label} <span aria-hidden="true">→</span></Link>}
           </motion.details>
         ))}
       </motion.div>

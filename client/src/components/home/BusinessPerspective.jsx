@@ -70,7 +70,7 @@ export const BusinessPerspective = () => {
             potential. We believe meaningful real estate decisions begin by understanding the bigger picture — looking
             beyond the immediate asset to recognise what it can represent in the future.
           </p>
-          <Link to="/about" className="perspective-btn">
+          <Link to="/about/" className="perspective-btn">
             Discover Our Approach
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7" />

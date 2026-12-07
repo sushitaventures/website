@@ -44,12 +44,18 @@ export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const closeTimeoutRef = useRef(null);
+  const servicesRef = useRef(null);
+  const servicesBtnRef = useRef(null);
+  const panelRef = useRef(null);
+  const toggleBtnRef = useRef(null);
+  const overlayRef = useRef(null);
+  const pointerTypeRef = useRef('');
   const location = useLocation();
 
   const isHome = location.pathname === '/';
   const isServices = location.pathname.startsWith('/services') || (isHome && location.hash === '#services-section');
-  const isAbout = location.pathname === '/about';
-  const isContact = location.pathname === '/contact';
+  const isAbout = location.pathname.startsWith('/about');
+  const isContact = location.pathname.startsWith('/contact');
 
   // Scroll listener: background state + text tone matched to the section behind the bar
   useEffect(() => {
@@ -95,16 +101,74 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMegaMenuOpen(false);
-        setMobileMenuOpen(false);
-      }
+      if (e.key !== 'Escape') return;
+      // Esc from inside the services menu hands focus back to its button
+      if (panelRef.current?.contains(document.activeElement)) servicesBtnRef.current?.focus();
+      setMegaMenuOpen(false);
+      setMobileMenuOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Services menu: close when a click/tap or keyboard focus lands anywhere outside it
+  useEffect(() => {
+    if (!megaMenuOpen) return;
+    const onOutside = (e) => {
+      if (!servicesRef.current?.contains(e.target) && !panelRef.current?.contains(e.target)) setMegaMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+    };
+  }, [megaMenuOpen]);
+
+  // Mobile menu is a modal: focus moves in on open, Tab stays inside, focus returns to the toggle on close
+  const wasMobileOpen = useRef(false);
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      wasMobileOpen.current = true;
+      overlayRef.current?.querySelector('.navbar-mobile-close-btn')?.focus();
+    } else if (wasMobileOpen.current) {
+      wasMobileOpen.current = false;
+      toggleBtnRef.current?.focus();
+    }
+  }, [mobileMenuOpen]);
+
+  const trapMobileFocus = (e) => {
+    if (e.key !== 'Tab') return;
+    const items = overlayRef.current.querySelectorAll('a[href], button');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
+  const skipToContent = (e) => {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    e.preventDefault();
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
+  };
+
   // Hover delay handlers to prevent menu flickering
+  // Hover only for a real mouse — touch taps fire emulated hover events that would fight the click toggle
+  const handlePointerEnter = (e) => e.pointerType === 'mouse' && handleMouseEnterMenu();
+  const handlePointerLeave = (e) => e.pointerType === 'mouse' && handleMouseLeaveMenu();
+
+  // Mouse: hover already opened it, so a click keeps it open. Touch / keyboard: click toggles.
+  const handleServicesClick = () => {
+    const viaMouse = pointerTypeRef.current === 'mouse';
+    pointerTypeRef.current = '';
+    if (viaMouse) return handleMouseEnterMenu();
+    clearTimeout(closeTimeoutRef.current);
+    setMegaMenuOpen((open) => !open);
+  };
+
   const handleMouseEnterMenu = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -122,6 +186,7 @@ export const Navbar = () => {
 
   return (
     <>
+    <a href="#main-content" className="skip-link" onClick={skipToContent}>Skip to content</a>
     <header
       ref={headerRef}
       className={`navbar-root ${isScrolled ? 'navbar-scrolled' : 'navbar-transparent'} navbar-tone-${tone} ${megaMenuOpen ? 'navbar-has-megamenu' : ''}`}
@@ -135,7 +200,7 @@ export const Navbar = () => {
             <div className="navbar-logo-frame">
               <img
                 src="/images/branding/logo.png"
-                alt="Sushita Ventures Emblem"
+                alt="Sushita Ventures logo"
                 className="navbar-brand-logo-img"
               />
             </div>
@@ -160,7 +225,7 @@ export const Navbar = () => {
 
             <li className="navbar-nav-item">
               <Link
-                to="/about"
+                to="/about/"
                 className={`navbar-nav-link ${isAbout ? 'active' : ''}`}
               >
                 <span>About Us</span>
@@ -169,17 +234,20 @@ export const Navbar = () => {
 
             {/* Services with Mega-Menu Trigger */}
             <li
+              ref={servicesRef}
               className="navbar-nav-item services-item-wrapper"
-              onMouseEnter={handleMouseEnterMenu}
-              onMouseLeave={handleMouseLeaveMenu}
+              onPointerEnter={handlePointerEnter}
+              onPointerLeave={handlePointerLeave}
             >
               {/* No standalone Services page: clicking only opens the dropdown */}
               <button
                 type="button"
                 className={`navbar-nav-link services-nav-link ${isServices || megaMenuOpen ? 'active' : ''}`}
-                onClick={handleMouseEnterMenu}
+                ref={servicesBtnRef}
+                onPointerDown={(e) => { pointerTypeRef.current = e.pointerType; }}
+                onClick={handleServicesClick}
                 aria-expanded={megaMenuOpen}
-                aria-haspopup="true"
+                aria-controls="services-megamenu"
               >
                 <span>Services</span>
                 <svg
@@ -199,7 +267,7 @@ export const Navbar = () => {
 
             <li className="navbar-nav-item">
               <Link
-                to="/contact"
+                to="/contact/"
                 className={`navbar-nav-link ${isContact ? 'active' : ''}`}
               >
                 <span>Contact</span>
@@ -210,12 +278,15 @@ export const Navbar = () => {
 
         {/* 3. RIGHT — CONTACT ACTION */}
         <div className="navbar-right">
+          <Link to="/contact/#enquiry-form" className="navbar-enquire-btn">Enquire Now</Link>
           {/* Minimal Mobile Menu Toggle Button */}
           <button
             type="button"
+            ref={toggleBtnRef}
             className="navbar-mobile-toggle-btn"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? (
@@ -235,16 +306,18 @@ export const Navbar = () => {
 
       {/* 4. DISTINCTIVE EDITORIAL SERVICES MEGA-MENU PANEL */}
       <div
+        ref={panelRef}
+        id="services-megamenu"
         className={`services-megamenu-panel ${megaMenuOpen ? 'visible' : ''}`}
         role="region"
-        aria-label="Services Mega Menu"
-        onMouseEnter={handleMouseEnterMenu}
-        onMouseLeave={handleMouseLeaveMenu}
+        aria-label="Services menu"
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
       >
         <div className="megamenu-container">
           <div className="megamenu-inner-card">
             
-            {/* LEFT: 6 Services Subpages in Balanced 2-Column Grid */}
+            {/* LEFT: Services Subpages in Balanced 2-Column Grid */}
             <div className="megamenu-left-col">
               <div className="megamenu-header-meta">
                 <span className="megamenu-section-eyebrow">Our Areas of Expertise</span>
@@ -255,7 +328,7 @@ export const Navbar = () => {
                 {SERVICES_LIST.map((service) => (
                   <Link
                     key={service.slug}
-                    to={`/services/${service.slug}`}
+                    to={`/services/${service.slug}/`}
                     className="megamenu-service-link"
                     onClick={() => setMegaMenuOpen(false)}
                   >
@@ -275,7 +348,7 @@ export const Navbar = () => {
             {/* RIGHT: Featured Architectural Visual (Luxury Hotel / Resort) */}
             <div className="megamenu-right-col">
               <Link
-                to="/services/hotel-resorts"
+                to="/services/hotel-resorts/"
                 className="megamenu-featured-card"
                 onClick={() => setMegaMenuOpen(false)}
                 aria-label="Featured Service: Hotel & Resorts"
@@ -313,14 +386,22 @@ export const Navbar = () => {
       </div>
 
       {/* 5. MOBILE FULL-SCREEN NAVIGATION OVERLAY */}
-      <div className={`navbar-mobile-overlay ${mobileMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
+      <div
+        ref={overlayRef}
+        id="mobile-navigation"
+        className={`navbar-mobile-overlay ${mobileMenuOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        onKeyDown={trapMobileFocus}
+      >
         <div className="navbar-mobile-inner">
           
           <div className="navbar-mobile-top">
             <div className="navbar-logo-frame">
               <img
                 src="/images/branding/logo.png"
-                alt="Sushita Ventures Emblem"
+                alt="Sushita Ventures logo"
                 className="navbar-brand-logo-img"
               />
             </div>
@@ -350,7 +431,7 @@ export const Navbar = () => {
 
             <li className="navbar-mobile-item">
               <Link
-                to="/about"
+                to="/about/"
                 className={`navbar-mobile-link ${isAbout ? 'active' : ''}`}
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -389,7 +470,7 @@ export const Navbar = () => {
                   {SERVICES_LIST.map((service) => (
                     <li key={service.slug}>
                       <Link
-                        to={`/services/${service.slug}`}
+                        to={`/services/${service.slug}/`}
                         className="mobile-accordion-sublink"
                         onClick={() => setMobileMenuOpen(false)}
                       >
@@ -404,7 +485,7 @@ export const Navbar = () => {
 
             <li className="navbar-mobile-item">
               <Link
-                to="/contact"
+                to="/contact/"
                 className={`navbar-mobile-link ${isContact ? 'active' : ''}`}
                 onClick={() => setMobileMenuOpen(false)}
               >

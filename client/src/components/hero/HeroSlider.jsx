@@ -24,12 +24,6 @@ const HERO_SLIDES = [
     fallback: "/images/home/hero-3.jpg",
     alt: "Contemporary luxury mall frontage with glass atrium and fountain court",
   },
-  {
-    id: 4,
-    image: "/images/home/hero-4.webp",
-    fallback: "/images/home/hero-4.jpg",
-    alt: "Multi-level shopping mall interior under a glass roof",
-  },
 ];
 
 const AUTO_SLIDE_INTERVAL = 6500;

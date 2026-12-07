@@ -90,7 +90,7 @@ export const ConversationDrawer = () => {
           >
             <motion.div whileHover={{ y: -3, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
-                to="/services/commercial"
+                to="/services/commercial-property/"
                 className="conversation-drawer-primary-btn"
                 onClick={handleServicesClick}
                 aria-label="Explore our specialist real estate services"
@@ -104,7 +104,7 @@ export const ConversationDrawer = () => {
 
             <motion.div whileHover={{ y: -3, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
-                to="/contact"
+                to="/contact/"
                 className="conversation-drawer-secondary-btn"
                 aria-label="Get in touch with Sushita Ventures"
               >

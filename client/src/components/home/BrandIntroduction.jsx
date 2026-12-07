@@ -147,7 +147,7 @@ export const BrandIntroduction = () => {
               vision for what is possible.
             </p>
 
-            <Link to="/about" className="brand-intro-cta-link">
+            <Link to="/about/" className="brand-intro-cta-link">
               <span>Discover Our Story</span>
               <svg
                 width="14"
