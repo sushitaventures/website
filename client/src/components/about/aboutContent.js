@@ -50,16 +50,15 @@ export const FOUNDERS_DATA = [
     id: '03',
     name: 'CO-Surjit Attri, PMG',
     designation: 'Director of Business Development',
-    bio: ['Surjit Attri (Sr Commandant/SSP, MHA Govt of India), is an experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG), he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.'],
+    bio: ['Surjit Attri (Sr Commandant/SSP, MHA Govt of India), is a retired and experienced security and administration professional with over 27 years of distinguished service in the Central Reserve Police Force, Ministry of Home Affairs, Government of India. A recipient of the President’s Police Medal for Gallantry (PMG) and a Jawaharlal Nehru University (JNU) alumnus, he brings extensive expertise in strategic planning, leadership, security management, crisis management and stakeholder relations to his role as Director of Business Development at Sushita Ventures.'],
     image: '/images/founders/surjit-atri.jpg',
-    noParallax: true, // photo has no headroom; parallax crops the head
     imageAlt: 'CO-Surjit Attri, PMG - Director of Business Development, Sushita Ventures'
   },
   {
     id: '04',
     name: 'Adv. Surinder Mour',
     designation: 'Director Legal',
-    bio: ['Advocate Surinder Mour is a practicing advocate at the District Courts, Bathinda, Punjab, with over 16 years of professional experience. His areas of expertise include insurance claims and litigation, corporate legal matters, industrial disputes and labour law. He is committed to providing effective legal representation, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Private Limited.'],
+    bio: ['Advocate Surinder Mour is a practicing advocate in various district courts of Punjab, Haryana and other states of our nation, along with the Punjab & Haryana High Court, Chandigarh, with over 16 years of professional experience in corporate legal matters, industrial disputes and labour law, revenue law, and insurance sector claims and litigation. He is committed to providing effective legal advice and action, professional guidance and practical legal solutions, adding valuable legal expertise to the professional network of Sushita Ventures Private Limited.'],
     image: '/images/founders/surinder-mour.jpg',
     imageAlt: 'Advocate Surinder Mour - Director Legal, Sushita Ventures'
   }

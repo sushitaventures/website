@@ -16,7 +16,7 @@ export const loginRateLimiter = rateLimit({
 });
 
 // Public enquiry form: each submission sends a thank-you to the typed address, so cap it per
-// email address (not per IP: without 'trust proxy', all visitors behind a host proxy share one IP).
+// email address, or phone when no email is given (not per IP: without 'trust proxy', all visitors behind a host proxy share one IP).
 export const enquiryRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 3,
@@ -25,11 +25,11 @@ export const enquiryRateLimiter = rateLimit({
     !Array.isArray(req.body) && // JSON-RPC batches are never skipped, so they can't sneak enquiries past the limit
     !(req.body?.method === 'tools/call' && req.body?.params?.name === 'submit_property_enquiry'),
   keyGenerator: (req) =>
-    String(req.body?.params?.arguments?.email || req.body?.email || '').trim().toLowerCase() || 'no-email',
+    String(req.body?.params?.arguments?.email || req.body?.email || req.body?.params?.arguments?.phoneNumber || req.body?.phoneNumber || '').trim().toLowerCase() || 'anonymous',
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
-    const message = 'Too many enquiries for this email address. Please try again later or email contact@sushitaventures.com.';
+    const message = 'Too many enquiries from these contact details. Please try again later or email contact@sushitaventures.com.';
     if (req.baseUrl?.endsWith('/mcp')) {
       return res.status(429).json({
         jsonrpc: '2.0',

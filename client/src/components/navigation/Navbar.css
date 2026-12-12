@@ -852,30 +852,6 @@
   border-radius: 4px;
 }
 
-/* Desktop enquiry button (mobile has the bottom action bar instead) */
-.navbar-enquire-btn { display: none; }
-@media (min-width: 961px) {
-  .navbar-enquire-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1.4rem;
-    border-radius: 999px;
-    background: #C2A77D;
-    color: #111412;
-    border: 1px solid rgba(246, 244, 239, 0.35);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    font-family: var(--font-family-sans);
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-  }
-  .navbar-enquire-btn:hover { background: #D4BC94; transform: translateY(-1px); }
-}
-
 /* Logo text over photos / dark sections: soft shadow keeps it legible on busy or bright images */
 .navbar-root.navbar-tone-dark .navbar-brand-title,
 .navbar-root.navbar-tone-dark .navbar-brand-subtitle { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); }

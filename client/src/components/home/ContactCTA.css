@@ -26,6 +26,16 @@
   width: 100%;
   height: 100%;
   z-index: 1;
+  overflow: hidden;
+}
+
+/* Blur on <picture> (GSAP owns the img transform); scale hides soft blurred edges */
+.contact-cta-bg-layer picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: blur(6px);
+  transform: scale(1.06);
 }
 
 .contact-cta-bg-img {

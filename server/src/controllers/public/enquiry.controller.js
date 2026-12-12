@@ -39,17 +39,9 @@ export const submitEnquiry = async (req, res) => {
       });
     }
 
-    if (!email || !email.trim()) {
-      return sendError(res, {
-        statusCode: 400,
-        code: 'VALIDATION_ERROR',
-        message: 'Email Address is required.'
-      });
-    }
-
-    // Email regex validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
+    // Email is optional: when given, it must be valid (it receives the thank-you email)
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return sendError(res, {
         statusCode: 400,
         code: 'VALIDATION_ERROR',
@@ -92,7 +84,7 @@ export const submitEnquiry = async (req, res) => {
       // email again; just reassure the visitor. A different category counts as a new lead.
       const duplicate = await Enquiry.findOne({
         lookingFor,
-        $or: [{ email: email.trim().toLowerCase() }, { phoneNumber: phoneNumber.trim() }],
+        $or: [...(cleanEmail ? [{ email: cleanEmail }] : []), { phoneNumber: phoneNumber.trim() }],
         createdAt: { $gte: new Date(Date.now() - 24 * 60 * 60 * 1000) }
       })
         .select('_id createdAt')
@@ -108,7 +100,7 @@ export const submitEnquiry = async (req, res) => {
       savedEnquiry = await Enquiry.create({
         fullName: fullName.trim(),
         phoneNumber: phoneNumber.trim(),
-        email: email.trim().toLowerCase(),
+        email: cleanEmail,
         city: city.trim(),
         lookingFor,
         requirement: requirement ? requirement.trim() : '',
@@ -132,7 +124,7 @@ export const submitEnquiry = async (req, res) => {
     const leadForMail = savedEnquiry || {
       fullName: fullName.trim(),
       phoneNumber: phoneNumber.trim(),
-      email: email.trim().toLowerCase(),
+      email: cleanEmail,
       city: city.trim(),
       lookingFor,
       requirement: requirement ? requirement.trim() : ''
@@ -146,7 +138,9 @@ export const submitEnquiry = async (req, res) => {
 
     return sendSuccess(res, {
       statusCode: 201,
-      message: "Thank you for reaching out to Sushita Ventures. We've received your enquiry and our team will connect with you shortly.",
+      message: cleanEmail
+        ? "Thank you for reaching out to Sushita Ventures. We've received your enquiry and a confirmation email is on its way. Our team will connect with you shortly."
+        : "Thank you for reaching out to Sushita Ventures. We've received your enquiry and our team will connect with you shortly.",
       data: {
         enquiryId: savedEnquiry?._id || 'dev_ref_' + Date.now(),
         receivedAt: new Date().toISOString()

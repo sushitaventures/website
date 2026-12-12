@@ -75,9 +75,8 @@ export const ContactUs = () => {
       errs.phoneNumber = "Please enter a valid phone number (digits only).";
     }
 
-    if (!formData.email.trim()) {
-      errs.email = "Email Address is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    // Optional: if given, it gets the thank-you email, so it must be valid
+    if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       errs.email = "Please enter a valid email address.";
     }
 
@@ -261,7 +260,7 @@ export const ContactUs = () => {
               noValidate
               className="enquiry-form-grid"
               toolname="submit_property_enquiry"
-              tooldescription="Submit a property enquiry to Sushita Ventures when the user asks to contact the team. Full name, phone number, email, city or location, and property category are required; requirement details are optional."
+              tooldescription="Submit a property enquiry to Sushita Ventures when the user asks to contact the team. Full name, phone number, city or location, and property category are required; email and requirement details are optional (an email address receives a thank-you email)."
             >
               {/* Full Name */}
               <div className="form-field-group">
@@ -312,13 +311,12 @@ export const ContactUs = () => {
 
                 <div className="form-field-group">
                   <label htmlFor="email" className="form-label">
-                    Email Address <span className="required-star">*</span>
+                    Email Address <span className="optional-hint">(optional)</span>
                   </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
-                    required
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Amandeep@domain.com"
@@ -495,41 +493,14 @@ export const ContactUs = () => {
             viewport={defaultViewport}
             variants={fadeInScale}
           >
-            {/* Interactive Responsive Google Map (Subtle Dark Architectural Filter) */}
+            {/* Google Map pinned to the Sushita Ventures business listing */}
             <iframe
               className="map-iframe"
               title="Sushita Ventures Corporate Office Location"
-              src="https://maps.google.com/maps?q=Sushma%20Infinium%2C%20Zirakpur%2C%20Punjab%20140603&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Sushita%20Ventures%2C%20Zirakpur&t=m&z=16&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               allowFullScreen
             />
-
-            {/* Floating Location Marker Card */}
-            <div className="map-floating-card">
-              <h3 className="map-card-company">Sushita Ventures</h3>
-              <p className="map-card-address">
-                55, 56, 3rd Floor, Sushma Infinium, Zirakpur, SAS Nagar, Punjab
-                140603
-              </p>
-              <a
-                href="https://maps.google.com/?q=Sushma+Infinium+Zirakpur+Punjab+140603"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-directions-link"
-              >
-                <span>Get Directions</span>
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
           </motion.div>
         </section>
       </div>

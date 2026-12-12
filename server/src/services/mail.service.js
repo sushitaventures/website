@@ -37,7 +37,7 @@ const buildEnquiryEmail = (enquiry) => {
   const rows = [
     ['Name', enquiry.fullName],
     ['Phone', enquiry.phoneNumber],
-    ['Email', enquiry.email],
+    ['Email', enquiry.email || '—'],
     ['City / Location', enquiry.city],
     ['Looking For', enquiry.lookingFor],
     ['Requirement', enquiry.requirement || '—'],
@@ -175,7 +175,7 @@ export const sendEnquiryNotification = async (enquiry) => {
   try {
     const { subject, html, text } = buildEnquiryEmail(enquiry);
     const recipients = await getEnquiryRecipients();
-    const info = await sendWithRetry({ from: env.MAIL_FROM, to: recipients.join(', '), replyTo: enquiry.email, subject, html, text });
+    const info = await sendWithRetry({ from: env.MAIL_FROM, to: recipients.join(', '), replyTo: enquiry.email || undefined, subject, html, text });
 
     if (enquiry._id) {
       await Enquiry.updateOne(

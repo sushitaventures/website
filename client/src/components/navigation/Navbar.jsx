@@ -278,7 +278,6 @@ export const Navbar = () => {
 
         {/* 3. RIGHT — CONTACT ACTION */}
         <div className="navbar-right">
-          <Link to="/contact/#enquiry-form" className="navbar-enquire-btn">Enquire Now</Link>
           {/* Minimal Mobile Menu Toggle Button */}
           <button
             type="button"

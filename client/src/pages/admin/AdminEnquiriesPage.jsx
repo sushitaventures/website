@@ -223,7 +223,7 @@ export const AdminEnquiriesPage = () => {
                     <div>
                       <dl>
                         <dt>Phone</dt><dd><a href={`tel:${r.phoneNumber}`}>{r.phoneNumber}</a></dd>
-                        <dt>Email</dt><dd><a href={`mailto:${r.email}`}>{r.email}</a></dd>
+                        <dt>Email</dt><dd>{r.email ? <a href={`mailto:${r.email}`}>{r.email}</a> : '—'}</dd>
                         <dt>City</dt><dd>{r.city}</dd>
                         <dt>Looking for</dt><dd>{r.lookingFor}</dd>
                         <dt>Received</dt><dd>{fmtDate(r.createdAt)}</dd>
@@ -262,14 +262,18 @@ export const AdminEnquiriesPage = () => {
                       <div className="adm-field">
                         <span className="adm-label">Thank-you email</span>
                         <div>
-                          {r.thankYou?.status
+                          {!r.email
+                            ? <span className="adm-row-meta">No email given</span>
+                            : r.thankYou?.status
                             ? <Chip tone={MAIL[r.thankYou.status]?.tone}>{MAIL[r.thankYou.status]?.label}</Chip>
                             : <span className="adm-row-meta">Not recorded</span>}
                         </div>
                         {r.thankYou?.error && r.thankYou.status !== 'sent' && <span className="adm-mail-error">{r.thankYou.error}</span>}
-                        <button type="button" className="adm-btn adm-btn-sm" style={{ alignSelf: 'flex-start' }} disabled={busyId === r._id} onClick={() => sendThankYou(r)}>
-                          {busyId === r._id ? 'Sending…' : r.thankYou?.status === 'sent' ? 'Send thank-you again' : 'Send thank-you email'}
-                        </button>
+                        {r.email && (
+                          <button type="button" className="adm-btn adm-btn-sm" style={{ alignSelf: 'flex-start' }} disabled={busyId === r._id} onClick={() => sendThankYou(r)}>
+                            {busyId === r._id ? 'Sending…' : r.thankYou?.status === 'sent' ? 'Send thank-you again' : 'Send thank-you email'}
+                          </button>
+                        )}
                       </div>
 
                       <a className="adm-btn adm-btn-gold" href={`tel:${r.phoneNumber}`}>Call {r.fullName.split(' ')[0]}</a>
